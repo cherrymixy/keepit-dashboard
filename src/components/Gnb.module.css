@@ -1,0 +1,49 @@
+.gnb {
+  height: 100px;
+  padding: 0 var(--page-padding-x);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.left { display: flex; align-items: center; gap: 56px; height: 56px; }
+.logo { position: relative; width: 88.776px; height: 38.047px; }
+.logo img { position: absolute; left: 1.58px; top: 3.18px; }
+.menu { display: flex; align-items: center; gap: 36px; height: 36px; align-self: flex-start; margin-top: 10px; }
+.menuItem, .menuActive {
+  height: 35px;
+  display: flex;
+  align-items: center;
+  font-size: 15px;
+  line-height: 1.4;
+  letter-spacing: -0.15px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.menuItem { font-weight: 400; color: var(--color-white-75); }
+.menuActive { font-weight: 600; color: var(--color-white); border-bottom: 2px solid var(--color-white); }
+
+.right { display: flex; align-items: center; gap: 10px; }
+.iconButton {
+  width: 40px; height: 40px;
+  border-radius: 20px;
+  background: var(--color-white-35);
+  display: flex; align-items: center; justify-content: center;
+}
+.profile {
+  display: flex; align-items: center; gap: 10px;
+  padding: 4px 12px 4px 4px;
+  border-radius: 24px;
+  background: var(--color-white-35);
+  text-align: left;
+}
+.avatar {
+  width: 32px; height: 32px;
+  border-radius: 16px;
+  background: var(--color-white);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 13px; font-weight: 600; line-height: 1.4;
+  color: var(--color-profile-text);
+}
+.profileText { display: flex; flex-direction: column; line-height: 1.2; color: var(--color-white); white-space: nowrap; }
+.name { font-size: 13px; font-weight: 500; letter-spacing: -0.13px; }
+.email { font-size: 11px; font-weight: 400; letter-spacing: -0.11px; }

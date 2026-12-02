@@ -1,0 +1,10 @@
+.bento {
+  height: 1150px;
+  padding: 0 var(--page-padding-x);
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+.left { width: 400px; display: flex; flex-direction: column; gap: 16px; }
+.right { width: 912px; display: flex; flex-direction: column; gap: 16px; }
+.row { display: flex; gap: 16px; align-items: flex-start; }

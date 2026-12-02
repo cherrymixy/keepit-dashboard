@@ -1,0 +1,27 @@
+/* 배경은 뷰포트 전체 너비, 콘텐츠는 1440px 기준 가운데 정렬 */
+.page {
+  position: relative;
+  min-width: 1440px;
+  min-height: 1864px;
+  overflow: hidden;
+}
+.heroBg {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 640px;
+  background-image: var(--gradient-hero);
+}
+.sheet {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 399px;
+  height: 1783px;
+  background: var(--color-bg);
+  border-radius: 50px;
+}
+.content {
+  position: relative;
+  width: 1440px;
+  margin: 0 auto;
+}

@@ -1,0 +1,82 @@
+.wrap {
+  position: absolute;
+  left: var(--page-padding-x);
+  top: 352px;
+  width: 1328px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.top { display: flex; align-items: center; justify-content: space-between; }
+.monthPicker { display: flex; align-items: center; gap: 6px; }
+.monthButton {
+  width: 40px; height: 40px;
+  border-radius: 12px;
+  background: var(--color-white);
+  display: flex; align-items: center; justify-content: center;
+}
+.disabled { opacity: 0.4; }
+.monthLabel {
+  padding: 0 8px;
+  font-size: 16px; font-weight: 600; line-height: 1.4; letter-spacing: -0.16px;
+  color: var(--color-text-primary);
+  white-space: nowrap;
+}
+.editButton {
+  height: 44px;
+  padding: 0 20px;
+  border-radius: 12px;
+  background: var(--color-white);
+  display: flex; align-items: center; gap: 8px;
+  font-size: 15px; font-weight: 600; line-height: 1.4; letter-spacing: -0.15px;
+  color: var(--color-accent);
+  white-space: nowrap;
+}
+
+.amount { display: flex; align-items: baseline; gap: 10px; line-height: 1.4; white-space: nowrap; }
+.amountLabel { font-size: 15px; font-weight: 400; letter-spacing: -0.15px; color: var(--color-text-secondary); }
+.amountValue { font-size: 22px; font-weight: 600; letter-spacing: -0.44px; color: var(--color-text-primary); }
+
+.bar { display: flex; height: 45px; overflow: hidden; }
+.used {
+  position: relative;
+  flex-shrink: 0;
+  background: linear-gradient(to right, var(--color-bar-start), var(--color-bar-end));
+}
+.percent {
+  position: absolute;
+  right: 16px;
+  top: 8px;
+  font-size: 22px; font-weight: 500; line-height: 1.4; letter-spacing: -0.44px;
+  color: var(--color-white);
+  white-space: nowrap;
+}
+/* Figma pattern: 2px 선, 가로 7px 간격, 기울기 (16, -45) → 109.57deg, 수직 주기 6.596px */
+.rest {
+  flex: 1;
+  background:
+    repeating-linear-gradient(109.57deg, var(--color-hatch-line) 0 2px, transparent 2px 6.596px),
+    var(--color-bar-rest);
+}
+
+.stats { display: flex; align-items: flex-start; }
+.stat {
+  display: flex; flex-direction: column; gap: 4px;
+  padding: 0 32px;
+  border-left: 1px solid var(--color-divider);
+  line-height: 1.4;
+  white-space: nowrap;
+}
+.stat:first-child { padding-left: 0; border-left: 0; }
+.statLabel { font-size: 13px; font-weight: 400; letter-spacing: -0.13px; color: var(--color-text-secondary); }
+.statValue { font-size: 20px; font-weight: 500; letter-spacing: -0.4px; color: var(--color-text-primary); }
+.compare { display: flex; align-items: center; gap: 8px; }
+.chip {
+  display: flex; align-items: center; gap: 2px;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: var(--color-chip-bg);
+  font-size: 13px; font-weight: 600; line-height: 1.4; letter-spacing: -0.13px;
+  color: var(--color-accent);
+}
+.compareText { font-size: 15px; font-weight: 500; letter-spacing: -0.15px; color: var(--color-text-primary); }

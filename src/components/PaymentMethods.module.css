@@ -1,0 +1,55 @@
+.header { align-items: center; }
+.titleWrap { display: flex; align-items: center; gap: 10px; }
+.titleIcon {
+  width: 36px; height: 36px;
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+}
+.addButton {
+  display: flex; align-items: center; gap: 4px;
+  padding: 7px 12px;
+  border-radius: 8px;
+  background: var(--color-panel);
+  font-size: 13px; font-weight: 500; line-height: 1.4; letter-spacing: -0.13px;
+  color: var(--color-text-primary); white-space: nowrap;
+}
+/* Figma: 카드 목록이 카드 폭을 넘어 두 번째 카드가 잘림 */
+.list { display: flex; gap: 12px; overflow: hidden; }
+.card {
+  position: relative;
+  flex-shrink: 0;
+  width: 236px; height: 148px;
+  padding: 16px 18px;
+  border-radius: 16px;
+  display: flex; flex-direction: column; justify-content: space-between;
+  overflow: hidden;
+  color: var(--color-white);
+}
+.dark { background-image: var(--gradient-card-dark); }
+.blue { background-image: linear-gradient(to bottom, var(--color-bar-start), var(--color-bar-end)); }
+.deco {
+  position: absolute; left: 120px; top: -20px;
+  width: 90px; height: 90px;
+  border-radius: 12px;
+  background: var(--color-white-08);
+}
+.cardTop, .cardBottom { position: relative; }
+.cardTop { display: flex; align-items: center; gap: 8px; }
+.badge {
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: var(--color-white);
+  font-size: 11px; font-weight: 500; line-height: 1.4; letter-spacing: -0.11px;
+  color: var(--color-text-primary);
+}
+.cardBottom { display: flex; align-items: flex-end; justify-content: space-between; white-space: nowrap; }
+.cardInfo { display: flex; flex-direction: column; gap: 2px; }
+.cardName { font-size: 11px; font-weight: 400; line-height: 1.3; letter-spacing: -0.11px; }
+.cardNumber { font-size: 15px; font-weight: 500; line-height: 1.4; letter-spacing: 0.3px; }
+.cardType { font-size: 11px; font-weight: 400; line-height: 1.4; letter-spacing: -0.11px; }
+.sync {
+  display: flex; align-items: center; justify-content: space-between;
+  font-size: 13px; line-height: 1.4; letter-spacing: -0.13px;
+  color: var(--color-text-secondary); white-space: nowrap;
+}

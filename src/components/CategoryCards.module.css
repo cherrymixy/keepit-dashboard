@@ -1,0 +1,44 @@
+.grid { width: 488px; display: grid; grid-template-columns: 236px 236px; gap: 16px; }
+.card {
+  position: relative;
+  height: 156px;
+  padding: 20px;
+  border-radius: 20px;
+  background: var(--color-card);
+  display: flex; flex-direction: column; justify-content: space-between;
+  overflow: hidden;
+}
+.top, .bottom, .meta { position: relative; }
+.top { display: flex; align-items: center; justify-content: space-between; }
+.name { font-size: 15px; font-weight: 500; line-height: 1.4; letter-spacing: -0.15px; color: var(--color-text-primary); }
+.icon {
+  width: 36px; height: 36px;
+  border-radius: 18px;
+  background: var(--color-icon-bg);
+  display: flex; align-items: center; justify-content: center;
+}
+.bottom { display: flex; flex-direction: column; gap: 8px; }
+.amount { font-size: 30px; font-weight: 500; line-height: 1.2; letter-spacing: -0.6px; color: var(--color-text-primary); white-space: nowrap; }
+.meta { display: flex; align-items: center; gap: 8px; white-space: nowrap; }
+.chip {
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: var(--color-chip-bg);
+  font-size: 12px; font-weight: 600; line-height: 1.4; letter-spacing: -0.12px;
+  color: var(--color-accent);
+}
+.remaining { font-size: 12px; font-weight: 400; line-height: 1.4; letter-spacing: -0.12px; color: var(--color-text-secondary); }
+
+/* 강조 카드 (Figma: 식비) */
+.highlighted { border-radius: 15.461px; }
+.gradient {
+  position: absolute;
+  left: 4.83px; top: 4.83px;
+  width: 226.337px; height: 146px;
+  border-radius: 11.596px;
+  background-image: var(--gradient-card-highlight);
+}
+.highlighted .name, .highlighted .amount { color: var(--color-white); }
+.highlighted .icon { background: var(--color-white-20); }
+.highlighted .chip { background: var(--color-highlight-chip-bg); color: var(--color-highlight-chip-text); }
+.highlighted .remaining { color: var(--color-highlight-sub-text); }
