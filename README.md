@@ -1,9 +1,6 @@
+<img src="docs/cover.png" alt="Keep(it) — 이번 달 얼마 썼는지 한눈에. 개인 소비 관리 대시보드 웹 서비스" width="100%" />
+
 <div align="center">
-
-# Keep(it) Dashboard
-
-**이번 달 얼마 썼는지, 한눈에.**
-예산·카테고리·결제수단을 한 화면에 모은 개인 소비 관리 대시보드
 
 [![Live](https://img.shields.io/badge/Live-keepit--xi.vercel.app-7fa3d4?style=for-the-badge&logo=vercel&logoColor=white)](https://keepit-xi.vercel.app)
 
