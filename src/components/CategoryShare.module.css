@@ -33,3 +33,12 @@
 .legendName { display: flex; align-items: center; gap: 8px; font-weight: 400; color: var(--color-text-secondary); }
 .dot { width: 10px; height: 10px; border-radius: 50%; }
 .legendValue { font-weight: 500; color: var(--color-text-primary); }
+
+/* 도넛: 회전하며 등장, 조각 hover 시 나머지는 흐리게 */
+.donut { overflow: visible; animation: donutIn 0.9s var(--ease-out) 0.35s both; }
+.donut path { transform-box: view-box; transform-origin: center; transition: transform 0.25s var(--ease-out), opacity 0.2s; }
+.donut:hover path { opacity: 0.45; }
+.donut path:hover { opacity: 1; transform: scale(1.04); }
+@keyframes donutIn { from { opacity: 0; transform: rotate(-90deg) scale(0.9); } }
+.legendItem { transition: transform 0.2s var(--ease-out); }
+.legendItem:hover { transform: translateX(2px); }

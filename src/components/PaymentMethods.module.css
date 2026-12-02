@@ -53,3 +53,13 @@
   font-size: 13px; line-height: 1.4; letter-spacing: -0.13px;
   color: var(--color-text-secondary); white-space: nowrap;
 }
+
+.addButton:hover { background: var(--color-grid); }
+/* hover로 떠오른 카드가 잘리지 않도록 위아래 여유 */
+.list { padding: 6px 0; margin-top: -6px; margin-bottom: -6px; }
+.card { transition: transform 0.25s var(--ease-out), box-shadow 0.25s; }
+.card:hover { transform: translateY(-3px); box-shadow: 0 6px 16px rgba(29, 36, 51, 0.12); }
+.deco { transition: transform 0.4s var(--ease-out); }
+.card:hover .deco { transform: rotate(12deg) scale(1.1); }
+.sync button img { transition: transform 0.5s var(--ease-out); }
+.sync button:hover img { transform: rotate(180deg); }

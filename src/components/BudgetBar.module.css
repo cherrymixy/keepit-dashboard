@@ -80,3 +80,9 @@
   color: var(--color-accent);
 }
 .compareText { font-size: 15px; font-weight: 500; letter-spacing: -0.15px; color: var(--color-text-primary); }
+
+.wrap { animation: global(rise) 0.7s var(--ease-out) 0.18s both; }
+.monthButton:not(:disabled):hover, .editButton:hover { box-shadow: 0 4px 12px rgba(91, 134, 197, 0.18); }
+.used { animation: fill 1.1s var(--ease-out) 0.4s both; }
+.percent { animation: global(rise) 0.5s var(--ease-out) 1.1s both; }
+@keyframes fill { from { width: 0; } }

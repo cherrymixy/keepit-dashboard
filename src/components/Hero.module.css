@@ -23,3 +23,6 @@
 }
 .line { display: block; }
 .strong { font-weight: 500; }
+.meta, .line { animation: global(rise) 0.7s var(--ease-out) both; }
+.line:nth-child(1) { animation-delay: 0.06s; }
+.line:nth-child(2) { animation-delay: 0.12s; }

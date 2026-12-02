@@ -18,7 +18,7 @@ export default function BudgetBar() {
             <img src={iconLeft} alt="" />
           </button>
           <p className={styles.monthLabel}>{month.label}</p>
-          <button className={`${styles.monthButton} ${styles.disabled}`} aria-label="다음 달">
+          <button className={`${styles.monthButton} ${styles.disabled}`} aria-label="다음 달" disabled>
             <img src={iconRight} alt="" />
           </button>
         </div>

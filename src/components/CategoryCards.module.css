@@ -42,3 +42,8 @@
 .highlighted .icon { background: var(--color-white-20); }
 .highlighted .chip { background: var(--color-highlight-chip-bg); color: var(--color-highlight-chip-text); }
 .highlighted .remaining { color: var(--color-highlight-sub-text); }
+
+.card { transition: transform 0.25s var(--ease-out), box-shadow 0.25s; }
+.card:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(29, 36, 51, 0.08); }
+.icon { transition: transform 0.25s var(--ease-out); }
+.card:hover .icon { transform: rotate(-8deg) scale(1.06); }

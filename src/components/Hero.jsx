@@ -3,6 +3,7 @@ import { user, today, month, budget } from '../data/mock.js'
 import { won } from '../utils.js'
 import iconSync from '../assets/icon-sync-white.svg'
 import BudgetBar from './BudgetBar.jsx'
+import CountUp from './CountUp.jsx'
 
 export default function Hero() {
   return (
@@ -19,7 +20,7 @@ export default function Hero() {
         <h1 className={styles.headline}>
           <span className={styles.line}>{user.nickname}님, {month.short}엔</span>
           <span className={styles.line}>
-            <span className={styles.strong}>{won(budget.spent)}</span> 썼어요
+            <span className={styles.strong}><CountUp value={budget.spent} format={won} delay={120} /></span> 썼어요
           </span>
         </h1>
       </div>

@@ -48,7 +48,7 @@ export default function MonthlySpending() {
           {months.map((m, i) => {
             const left = PLOT_X + colW * i + (colW - BAR_W) / 2
             return (
-              <div key={m.label}>
+              <div key={m.label} className={styles.col} style={{ '--i': i }}>
                 <div className={styles.essential} style={{ left, top: y(m.essential), height: m.essential * pxPerWon }} />
                 <div className={styles.optional} style={{ left, top: y(m.essential + m.optional), height: m.optional * pxPerWon }} />
                 <p className={m.current ? styles.monthCurrent : styles.month} style={{ left: PLOT_X + colW * i, width: colW }}>{m.label}</p>

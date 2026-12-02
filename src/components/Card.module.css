@@ -19,3 +19,4 @@
   background: var(--color-card);
   display: flex; align-items: center; justify-content: center;
 }
+.iconButton:hover { background: var(--color-panel); }

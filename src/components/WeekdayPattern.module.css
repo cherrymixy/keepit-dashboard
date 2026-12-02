@@ -26,3 +26,7 @@
 /* Figma pattern: 2px 선, 가로 6px 간격, 45° */
 .level2 { background: repeating-linear-gradient(135deg, var(--color-level-2-line) 0 2px, transparent 2px 4.243px), var(--color-level-2); }
 .level3 { background: repeating-linear-gradient(135deg, var(--color-level-3-line) 0 2px, transparent 2px 4.243px), var(--color-level-3); }
+
+.dropdown:hover { background: var(--color-bg); }
+.dot { transition: transform 0.2s var(--ease-out); }
+.dot:hover { transform: scale(1.12); }
