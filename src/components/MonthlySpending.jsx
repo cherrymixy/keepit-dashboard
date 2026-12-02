@@ -1,3 +1,4 @@
+import useInView from '../useInView.js'
 import card from './Card.module.css'
 import styles from './MonthlySpending.module.css'
 import { monthlySpending } from '../data/mock.js'
@@ -12,6 +13,7 @@ const BAR_W = 23.459
 
 export default function MonthlySpending() {
   const { months, axisMax, axisStep, budget } = monthlySpending
+  const [ref, inView] = useInView()
   const pxPerWon = (BASE_Y - TOP_Y) / axisMax
   const y = (won) => BASE_Y - won * pxPerWon
   const colW = PLOT_W / months.length
@@ -19,7 +21,7 @@ export default function MonthlySpending() {
   for (let v = 0; v <= axisMax; v += axisStep) ticks.push(v)
 
   return (
-    <section className={`${card.card} ${styles.card}`}>
+    <section ref={ref} className={`${card.card} ${styles.card} ${inView ? styles.inView : ""}`}>
       <div className={card.header}>
         <div className={card.titles}>
           <p className={card.title}>월별 지출</p>

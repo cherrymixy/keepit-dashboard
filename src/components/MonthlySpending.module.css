@@ -49,10 +49,12 @@
 .monthCurrent { font-weight: 600; color: var(--color-text-primary); }
 
 /* 막대: 필수 → 선택 순으로 아래에서 쌓이듯 등장 */
-.essential { animation: grow 0.6s var(--ease-out) both; animation-delay: calc(0.6s + var(--i) * 70ms); }
-.optional { animation: grow 0.4s var(--ease-out) both; animation-delay: calc(1s + var(--i) * 70ms); }
+.essential { animation: grow 0.6s var(--ease-out) both; animation-delay: calc(0.15s + var(--i) * 70ms); }
+.optional { animation: grow 0.4s var(--ease-out) both; animation-delay: calc(0.55s + var(--i) * 70ms); }
 @keyframes grow { from { clip-path: inset(100% 0 0 0); } }
 .essential, .optional { transition: filter 0.2s; }
 .col:hover .essential, .col:hover .optional { filter: brightness(0.92); }
 .month, .monthCurrent { transition: color 0.2s; }
 .col:hover .month { color: var(--color-text-primary); }
+/* 스크롤로 카드가 보이기 전까지 막대 애니메이션 대기 */
+.card:not(.inView) .essential, .card:not(.inView) .optional { animation-play-state: paused; }

@@ -1,3 +1,4 @@
+import useInView from '../useInView.js'
 import card from './Card.module.css'
 import styles from './CategoryShare.module.css'
 import { month, categoryShare } from '../data/mock.js'
@@ -35,6 +36,7 @@ const slicePath = (from, to) => {
 
 export default function CategoryShare() {
   const { items, total } = categoryShare
+  const [ref, inView] = useInView()
   const sweepTotal = 360 - GAP * items.length
   let cursor = GAP / 2
   const slices = items.map((item) => {
@@ -45,7 +47,7 @@ export default function CategoryShare() {
   })
 
   return (
-    <section className={`${card.card} ${styles.card}`}>
+    <section ref={ref} className={`${card.card} ${styles.card} ${inView ? styles.inView : ""}`}>
       <div className={card.header}>
         <div className={card.titles}>
           <p className={card.title}>카테고리 비중</p>
