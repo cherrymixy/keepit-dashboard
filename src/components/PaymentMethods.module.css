@@ -14,8 +14,8 @@
   font-size: 13px; font-weight: 500; line-height: 1.4; letter-spacing: -0.13px;
   color: var(--color-text-primary); white-space: nowrap;
 }
-/* Figma: 카드 목록이 카드 폭을 넘어 두 번째 카드가 잘림 */
-.list { display: flex; gap: 12px; overflow: hidden; }
+/* 두 번째 카드는 바깥 카드(흰 박스) 오른쪽 끝에서 잘리도록 우측 패딩만큼 확장 (Figma는 콘텐츠 영역에서 잘림, 사용자 요청으로 변경) */
+.list { display: flex; gap: 12px; overflow: hidden; margin-right: -24px; }
 .card {
   position: relative;
   flex-shrink: 0;
