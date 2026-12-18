@@ -1,0 +1,115 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><title>Keep(it) · 예산 관리</title><link rel="stylesheet" href="common.css"><style>
+.hero{padding:63px 56px 0}
+.ph{display:flex;align-items:flex-end;justify-content:space-between}
+.ph-l{display:flex;flex-direction:column;gap:14px}
+.dt{display:flex;gap:10px;align-items:center;font-size:14px;line-height:1.4;letter-spacing:-.14px;color:rgba(255,255,255,.85)}
+.dt .sep{opacity:.5} .dt .sy{display:flex;gap:6px;align-items:center} .dt img{width:14px;height:14px}
+h1{font-size:60px;font-weight:300;line-height:1.18;letter-spacing:-1.8px;color:#fff} h1 b{font-weight:500}
+.sum{display:flex;gap:10px}
+.sum div{background:rgba(255,255,255,.7);border-radius:16px;padding:12px 18px;display:flex;flex-direction:column;gap:2px}
+.sum small{font-size:13px;color:var(--ink-2)} .sum b{font-size:18px;font-weight:500}
+.body{padding:113px 56px 80px;display:flex;flex-direction:column;gap:24px}
+.tb{display:flex;justify-content:space-between;align-items:center}
+.ms{display:flex;gap:6px;align-items:center}
+.ib{width:40px;height:40px;border-radius:12px;background:#fff;display:flex;align-items:center;justify-content:center} .ib img{width:20px;height:20px}
+.ms span{padding:0 8px;font-size:16px;font-weight:600;letter-spacing:-.16px;line-height:1.4}
+.cta{height:44px;padding:0 20px;border-radius:12px;background:#fff;display:flex;gap:8px;align-items:center;color:var(--brand);font-size:15px;font-weight:600;letter-spacing:-.15px} .cta img{width:16px;height:16px}
+.main{display:flex;gap:16px;align-items:stretch}
+.card{background:#fff;border-radius:20px;padding:24px}
+.cat{flex:1;min-width:0;display:flex;flex-direction:column}
+.ch{padding-bottom:8px;display:flex;flex-direction:column;gap:2px} .ch b{font-size:18px;font-weight:500} .ch small{font-size:13px;color:var(--ink-3)}
+.row{border-top:1px solid var(--line);padding:20px 0;display:flex;gap:16px;align-items:center}
+.ico{width:44px;height:44px;border-radius:12px;background:var(--surface-2);display:flex;align-items:center;justify-content:center;flex:none} .ico img{width:16px;height:16px;margin:0}
+.rc{flex:1;min-width:0;display:flex;flex-direction:column;gap:10px}
+.rt{display:flex;justify-content:space-between;align-items:center} .rn{display:flex;gap:8px;align-items:center} .rn b{font-size:16px;font-weight:500} .rn span{font-size:14px;color:var(--ink-2)}
+.chip{background:var(--brand-tint);color:#729cd7;font-size:12px;font-weight:600;padding:3px 8px;border-radius:6px} .chip.ok{background:#e6f5ee;color:#1f9d63} .chip.bad{background:#fdecec;color:#e5484d}
+.bar{height:10px;border-radius:5px;background:var(--surface-2);position:relative;overflow:hidden} .bar i{position:absolute;left:0;top:0;bottom:0;border-radius:5px;background:linear-gradient(90deg,#a9cbf0,#6f9ad6)}
+.rb{display:flex;justify-content:space-between;font-size:13px;color:var(--ink-2)} .rb em{font-style:normal;font-weight:500;color:#729cd7}
+.rd{width:120px;display:flex;flex-direction:column;gap:2px;align-items:flex-end} .rd small{font-size:12px;color:var(--ink-3)} .rd b{font-size:16px;font-weight:500}
+.add{border-top:1px solid var(--line);padding-top:16px;font-size:14px;font-weight:500;color:#729cd7}
+.right{width:440px;display:flex;flex-direction:column;gap:16px;flex:none}
+.alloc{display:flex;flex-direction:column;gap:16px} .alloc .ch{padding:0}
+.ab{height:14px;border-radius:7px;position:relative;overflow:hidden} .ab i{position:absolute;top:0;bottom:0}
+.lg{display:flex;justify-content:space-between;align-items:center;font-size:14px} .ln{display:flex;gap:8px;align-items:center} .ln img{width:10px;height:10px}
+.lv{display:flex;gap:10px} .lv b{font-weight:500} .lv span{color:var(--ink-3)}
+.hr{display:flex;gap:12px;align-items:center;padding:12px 0;font-size:14px} .hr b{width:40px;font-weight:500} .hr span:nth-child(2){flex:1;color:var(--ink-2)}
+.hs{padding-top:8px;font-size:13px;font-weight:500;color:#729cd7}
+.ab{display:flex}.ab i{position:static}.cat .add{text-align:left}
+</style></head>
+<body class="loading"><div class="page"><div class="hero-bg"></div><header id="gnb" data-active="budget"></header>
+<section class="hero"></section>
+<main class="body">
+<div class="tb"><div class="ms"></div><button class="cta" id="edit"><img src="assets/bud-icon-edit.svg" alt=""><span></span></button></div>
+<div class="main"><section class="card cat"></section>
+<div class="right"><section class="card alloc"></section><section class="card" id="history"></section></div></div>
+</main>
+</div>
+<script src="common.js"></script>
+<script type="module">
+import { db, q, html, $, start, won, sum, today, dayLabel, monthNo, addMonth, thisMonth, monthParam, monthNav, bindMonthNav, icon, color, dot, getCategories, dialog, categoryDialog, toast, fail } from "./db.js";
+
+let month = monthParam();
+start(async ({ refresh }) => {
+  const [categories, status, spends, history] = await Promise.all([
+    getCategories(),
+    q(db.from("budget_category_status").select().in("month", [month, addMonth(month, -1)])),
+    q(db.from("monthly_category_spend").select().eq("month", month)),
+    q(db.from("monthly_summary").select().gte("month", addMonth(thisMonth(), -5)).lte("month", thisMonth()).order("month", { ascending: false })),
+  ]);
+  const s = (await q(db.from("monthly_summary").select().eq("month", month).maybeSingle())) ?? { spent: 0 };
+  const items = status.filter((r) => r.month === month), previous = status.filter((r) => r.month !== month), current = month === thisMonth();
+
+  $(".hero").innerHTML = html`<div class="ph"><div class="ph-l"><div class="dt"><span>${dayLabel(today())}</span></div>
+    <h1>${!s.budget ? html`${monthNo(month)} 예산이<br><b>아직 없어요</b>` : html`${monthNo(month)} 예산 <b>${won(s.budget)}</b> 중<br><b data-count="${Math.abs(s.remaining)}">${won(Math.abs(s.remaining))}</b> ${s.remaining < 0 ? "더 썼어요" : "남았어요"}`}</h1></div>
+    ${s.budget && current && html`<div class="sum"><div><small>남은 기간</small><b>${s.days_left}일</b></div><div><small>하루 권장 지출</small><b>${won(s.daily_recommended)}</b></div></div>`}</div>`;
+  $(".ms").innerHTML = monthNav(month, "ib", "bud-icon-prev", "bud-icon-next");
+  bindMonthNav((m) => { month = m; refresh(); });
+  $("#edit span").textContent = s.budget ? "예산 수정" : "예산 세우기";
+
+  const allocated = sum(items, "budget");
+  const rows = categories.map((c) => ({ c, b: items.find((i) => i.category_id === c.id), spent: spends.find((x) => x.category_id === c.id)?.spent ?? 0 }));
+  $(".cat").innerHTML = html`<div class="ch"><b>카테고리별 예산</b><small>카테고리 합계 ${won(allocated)}${s.budget && (allocated === s.budget ? " · 총 예산과 일치" : ` · 총 예산과 ${won(Math.abs(s.budget - allocated))} 차이`)}</small></div>
+    ${rows.map(({ c, b, spent }) => html`<div class="row"><div class="ico"><img src="${icon(c)}" alt=""></div><div class="rc">
+      <div class="rt"><div class="rn"><b>${c.name}</b><span>${b ? `예산 ${won(b.budget)}` : "예산 없음"}</span></div>${b && html`<span class="chip ${b.remaining < 0 && "bad"}">${b.used_pct}%</span>`}</div>
+      <div class="bar"><i style="width:${Math.min(b?.used_pct ?? 0, 100)}%"></i></div>
+      <div class="rb"><span>${won(spent)} 사용</span>${b && html`<em>${won(Math.abs(b.remaining))} ${b.remaining < 0 ? "초과" : "남음"}</em>`}</div></div>
+      <div class="rd">${b && current && html`<small>하루 권장</small><b>${won(b.daily_recommended)}</b>`}</div></div>`)}
+    <button class="add" id="add-cat">+ 카테고리 추가</button>`;
+  $("#add-cat").onclick = () => categoryDialog({ count: categories.length, onDone: refresh });
+
+  const essential = allocated ? Math.round((100 * sum(items.filter((i) => i.kind === "essential"), "budget")) / allocated) : 0;
+  const order = [...items].sort((a, b) => b.budget - a.budget), catOf = (i) => categories.find((c) => c.id === i.category_id);
+  $(".alloc").innerHTML = html`<div class="ch"><b>예산 배분</b>${allocated > 0 && html`<small>필수 지출 ${essential}% · 선택 지출 ${100 - essential}%</small>`}</div>
+    ${allocated ? html`<div class="ab">${order.map((i) => html`<i style="flex:${i.budget};background:${color(catOf(i))}"></i>`)}</div>
+      ${order.map((i) => html`<div class="lg"><div class="ln">${dot(catOf(i))}${i.category_name}</div><div class="lv"><b>${won(i.budget)}</b><span>${i.allocation_pct}%</span></div></div>`)}`
+      : html`<div class="empty">예산을 세우면 배분을 볼 수 있어요</div>`}`;
+
+  const CHIP = { in_progress: ["", "진행 중"], achieved: ["ok", "달성"], exceeded: ["bad", "초과"] };
+  const past = history.filter((h) => h.budget), done = past.filter((h) => h.result !== "in_progress"), kept = done.filter((h) => h.result === "achieved").length;
+  $("#history").innerHTML = html`<div class="ch"><b>예산 달성 기록</b><small>최근 6개월</small></div>
+    ${past.map((h) => html`<div class="hr"><b>${monthNo(h.month)}</b><span>${won(h.spent)} / ${won(h.budget)}</span><span class="chip ${CHIP[h.result][0]}">${CHIP[h.result][1]}</span></div>`)}
+    ${!past.length && html`<div class="empty">아직 기록이 없어요</div>`}
+    ${done.length > 0 && html`<div class="hs">최근 ${done.length}개월 중 ${kept}번 예산을 지켰어요</div>`}`;
+
+  $("#edit").onclick = () => {
+    const prefill = items.length ? items : previous;
+    const dlg = dialog({
+      title: `${monthNo(month)} 예산`,
+      body: html`${!items.length && previous.length > 0 && html`<p class="hint">지난달 예산을 불러왔어요.</p>`}
+        ${categories.map((c) => html`<label>${c.name} (원)<input type="number" inputmode="numeric" min="0" max="100000000" step="1" name="${c.id}" value="${prefill.find((i) => i.category_id === c.id)?.budget}" placeholder="0"></label>`)}
+        <div class="total"><span>총 예산</span><b id="total"></b></div>`,
+      async onSubmit(f) {
+        const p_items = categories.map((c) => ({ category_id: c.id, amount: +f.get(c.id) }));
+        if (!sum(p_items, "amount")) throw fail("예산을 한 개 이상 입력해 주세요");
+        await q(db.rpc("save_budget", { p_month: month, p_items }));
+        toast("예산을 저장했어요");
+        refresh();
+      },
+    });
+    const total = () => ($("#total", dlg).textContent = won([...dlg.querySelectorAll("input")].reduce((a, i) => a + +i.value, 0)));
+    dlg.addEventListener("input", total);
+    total();
+  };
+});
+</script>
+</body></html>

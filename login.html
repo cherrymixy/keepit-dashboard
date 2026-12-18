@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>키핏 - 로그인</title>
+<link rel="stylesheet" href="common.css">
+<style>
+  body { min-width: 0; }
+  .login { display: flex; width: 100%; min-height: 100vh; background: #f6f8fb; }
+  .brand { width: 41.67%; flex: none; gap: 40px; display: flex; flex-direction: column; justify-content: space-between; padding: 48px 56px 56px; background: linear-gradient(129.8deg, #6f9ad6 0%, #a9cbf0 71.429%); }
+  .logo { position: relative; width: 88.776px; height: 38.047px; }
+  .logo img { position: absolute; left: 1.78px; top: 3.38px; }
+  .copy { display: flex; flex-direction: column; gap: 28px; width: 100%; }
+  .headline { font-size: 48px; font-weight: 300; line-height: 1.3; color: #fff; }
+  .headline b { font-weight: 500; display: block; }
+  .preview { display: flex; flex-direction: column; gap: 10px; padding: 22px 24px; background: rgba(255,255,255,.22); border: 1px solid rgba(255,255,255,.35); border-radius: 20px; font-size: 13px; color: rgba(255,255,255,.85); }
+  .preview .amount { font-size: 30px; font-weight: 500; color: #fff; }
+  .bar { height: 10px; border-radius: 5px; background: rgba(255,255,255,.3); overflow: hidden; }
+  .bar i { display: block; width: 73%; height: 100%; border-radius: 5px; background: #fff; }
+  .tagline { font-size: 13px; color: rgba(255,255,255,.8); }
+  .form-area { flex: 1; min-width: 0; padding: 40px 24px; display: flex; align-items: center; justify-content: center; }
+  .form { width: 100%; max-width: 400px; display: flex; flex-direction: column; gap: 24px; }
+  .title { display: flex; flex-direction: column; gap: 8px; }
+  .title h1 { font-size: 30px; font-weight: 500; color: var(--ink); }
+  .title p { font-size: 15px; color: var(--ink-2); }
+  .fields { display: flex; flex-direction: column; gap: 16px; }
+  .field { display: flex; flex-direction: column; gap: 8px; }
+  .field > span { font-size: 13px; font-weight: 500; color: var(--ink-2); }
+  .input { display: flex; align-items: center; gap: 8px; padding: 14px 14px 14px 16px; background: #fff; border: 1px solid #d5dde8; border-radius: 12px; }
+  .input:focus-within { border-color: var(--brand); }
+  .input input { flex: 1; min-width: 0; border: 0; outline: 0; background: none; font-size: 15px; line-height: normal; color: var(--ink); }
+  .input input::placeholder { color: var(--ink-3); }
+  .input img { flex: none; }
+  .options { display: flex; align-items: center; justify-content: space-between; font-size: 14px; }
+  .check { position: relative; display: flex; align-items: center; gap: 8px; color: var(--ink); cursor: pointer; }
+  .check input { appearance: none; width: 20px; height: 20px; border-radius: 6px; background: #6f9ad6; border: 0; margin: 0; }
+  .check input:not(:checked) { background: #fff; box-shadow: inset 0 0 0 1px #d5dde8; }
+  .check img { position: absolute; left: 3px; top: 3px; pointer-events: none; }
+  .check input:not(:checked) + img { display: none; }
+  .submit { width: 100%; display: flex; justify-content: center; padding: 16px 0; background: #6f9ad6; border-radius: 12px; font-size: 16px; font-weight: 600; color: #fff; line-height: normal; }
+  .signup { display: flex; justify-content: center; gap: 6px; font-size: 14px; color: var(--ink-2); }
+  .signup button, .options button { font-weight: 600; color: #729cd7; }
+  .notice { padding: 14px 16px; border-radius: 12px; background: var(--brand-tint); font-size: 14px; line-height: 1.5; }
+  .eye { display: flex; }
+  @media (max-width: 900px) { .brand { display: none; } }
+</style>
+</head>
+<body>
+<div class="login">
+  <section class="brand">
+    <div class="logo"><img src="assets/login-logo.svg" alt="Keep(it)"></div>
+    <div class="copy">
+      <p class="headline">이번 달 용돈,<b>어디에 썼는지</b>한눈에.</p>
+      <div class="preview">
+        <span>남은 예산 (예시)</span>
+        <span class="amount">163,000원</span>
+        <div class="bar"><i></i></div>
+        <span>73% 사용 · 하루 54,300원까지 괜찮아요</span>
+      </div>
+    </div>
+    <p class="tagline">대학생 용돈 관리, 키핏</p>
+  </section>
+  <main class="form-area">
+    <form class="form" novalidate></form>
+  </main>
+</div>
+<script src="common.js"></script>
+<script type="module">
+import { db, html, $, q, message, fail, recovering, authLinkError } from "./db.js";
+
+const form = $(".form");
+const here = (page) => new URL(page, location.href).href;
+const email = html`<label class="field"><span>이메일</span><div class="input"><input name="email" type="email" required autocomplete="email" placeholder="이메일 주소"></div></label>`;
+const password = (label, auto) => html`<label class="field"><span>${label}</span>
+  <div class="input"><input name="password" type="password" required autocomplete="${auto}" placeholder="${auto === "new-password" ? "8자 이상" : "비밀번호"}"><button type="button" class="eye" aria-label="비밀번호 보기"><img src="assets/login-eye.svg" alt=""></button></div></label>`;
+
+const MODES = {
+  login: {
+    title: "로그인", sub: "다시 만나서 반가워요, 이번 달도 잘 지켜봐요", submit: "로그인",
+    fields: html`${email}${password("비밀번호", "current-password")}`,
+    extra: html`<div class="options"><label class="check"><input name="remember" type="checkbox" checked><img src="assets/login-check.svg" alt="">로그인 상태 유지</label>
+      <button type="button" data-mode="reset">비밀번호 찾기</button></div>`,
+    foot: ["아직 계정이 없나요?", "signup", "회원가입"],
+    async run(f) {
+      localStorage.setItem("kp-remember", f.get("remember") ? "1" : "0");
+      await auth(db.auth.signInWithPassword({ email: f.get("email").trim(), password: f.get("password") }));
+      location.replace("index.html");
+    },
+  },
+  signup: {
+    title: "회원가입", sub: "1분이면 시작할 수 있어요", submit: "가입하기",
+    fields: html`<label class="field"><span>이름</span><div class="input"><input name="name" required maxlength="20" autocomplete="name" placeholder="이름"></div></label>${email}${password("비밀번호", "new-password")}`,
+    foot: ["이미 계정이 있나요?", "login", "로그인"],
+    async run(f) {
+      const name = f.get("name").trim();
+      if (!name) throw fail("이름을 입력해 주세요");
+      checkPassword(f);
+      localStorage.setItem("kp-remember", "1");
+      const { session } = await auth(db.auth.signUp({ email: f.get("email").trim(), password: f.get("password"), options: { data: { name }, emailRedirectTo: here("index.html") } }));
+      if (session) return location.replace("index.html");
+      show("login", "확인 메일을 보냈어요. 메일의 링크를 누르면 가입이 끝나요. 이미 가입한 이메일이라면 바로 로그인해 주세요.");
+    },
+  },
+  reset: {
+    title: "비밀번호 찾기", sub: "가입한 이메일로 재설정 링크를 보내드려요", submit: "링크 보내기",
+    fields: email, foot: ["비밀번호가 기억났나요?", "login", "로그인"],
+    async run(f) {
+      await auth(db.auth.resetPasswordForEmail(f.get("email").trim(), { redirectTo: here("login.html") }));
+      show("login", "가입된 이메일이라면 재설정 링크가 도착할 거예요.");
+    },
+  },
+  recovery: {
+    title: "새 비밀번호", sub: "앞으로 사용할 비밀번호를 입력해 주세요", submit: "변경하기",
+    fields: password("새 비밀번호", "new-password"),
+    async run(f) {
+      checkPassword(f);
+      await auth(db.auth.updateUser({ password: f.get("password") }));
+      location.replace("index.html");
+    },
+  },
+};
+const auth = q; // 인증 API도 { data, error }를 돌려준다
+function checkPassword(f) {
+  if (f.get("password").length < 8) throw fail("비밀번호는 8자 이상이어야 해요");
+}
+
+function show(name, notice) {
+  const m = MODES[name], typed = form.elements.email?.value ?? "";
+  form.innerHTML = html`<div class="title"><h1>${m.title}</h1><p>${m.sub}</p></div>
+    ${notice && html`<p class="notice" role="status">${notice}</p>`}
+    <div class="fields">${m.fields}</div>${m.extra}<p class="err" role="alert"></p>
+    <button class="submit">${m.submit}</button>
+    ${m.foot && html`<div class="signup"><span>${m.foot[0]}</span><button type="button" data-mode="${m.foot[1]}">${m.foot[2]}</button></div>`}`;
+  if (form.elements.email) form.elements.email.value = typed;
+  form.querySelectorAll("[data-mode]").forEach((b) => (b.onclick = () => show(b.dataset.mode)));
+  const eye = $(".eye", form);
+  if (eye) eye.onclick = () => { const i = form.elements.password; i.type = i.type === "password" ? "text" : "password"; };
+  form.onsubmit = async (e) => {
+    e.preventDefault();
+    if (!form.reportValidity()) return;
+    const btn = $(".submit", form), err = $(".err", form);
+    btn.disabled = true;
+    err.textContent = "";
+    try { await m.run(new FormData(form)); } catch (x) { err.textContent = message(x); }
+    btn.disabled = false;
+  };
+}
+
+const { data: { session } } = await db.auth.getSession();
+if (recovering && session) show("recovery");
+else if (session) location.replace("index.html");
+else show("login", authLinkError && "링크가 만료됐거나 이미 사용됐어요. 다시 요청해 주세요.");
+</script>
+</body>
+</html>

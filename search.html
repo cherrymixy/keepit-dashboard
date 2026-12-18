@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>Keep(it) - 검색</title>
+<link rel="stylesheet" href="common.css">
+<style>
+  .page { height: 100vh; overflow: hidden; }
+  .under { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; pointer-events: none; }
+  .dim { position: fixed; inset: 0; background: #1d243366; display: block; }
+  .pal { position: absolute; left: 380px; top: 120px; width: 680px; background: #fff; border-radius: 20px; box-shadow: 0 24px 64px #1c243338; overflow: hidden; font-size: 15px; }
+  .inp { display: flex; align-items: center; gap: 12px; padding: 20px 18px 20px 22px; border-bottom: 1px solid var(--line); }
+  .inp img.ic { width: 22px; height: 22px; }
+  .inp .q { flex: 1; font-size: 18px; font-weight: 500; color: var(--ink); }
+  .inp .x { width: 18px; height: 18px; }
+  .esc { border: 1px solid var(--line); border-radius: 6px; padding: 3px 7px; font-size: 11px; font-weight: 500; color: var(--ink-2); }
+  .body { display: flex; flex-direction: column; gap: 2px; padding: 10px 12px 12px; }
+  .sec { padding: 10px 12px 6px; font-size: 12px; font-weight: 500; color: var(--ink-3); }
+  .item { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 12px; }
+  .item.on { background: #e4eef999; }
+  .ico { width: 36px; height: 36px; border-radius: 10px; background: var(--surface-2); display: flex; align-items: center; justify-content: center; }
+  .item.on .ico { background: #fff; }
+  .ico img { width: 18px; height: 18px; }
+  .ico img.cafe { width: 16px; height: 16px; margin: 0 2px 2px 0; }
+  .txt { flex: 1; display: flex; flex-direction: column; gap: 2px; }
+  .t { font-size: 15px; font-weight: 500; color: var(--ink); }
+  .t b { font-weight: 500; color: #729cd7; }
+  .s { font-size: 12px; color: var(--ink-2); }
+  .amt { font-size: 15px; font-weight: 500; color: var(--ink); }
+  .chev { width: 16px; height: 16px; }
+  .foot { display: flex; justify-content: space-between; align-items: center; padding: 12px 22px; background: #f2f5f999; border-top: 1px solid var(--line); font-size: 12px; color: var(--ink-3); white-space: pre; }
+  .foot a { font-size: 13px; font-weight: 500; color: #729cd7; }
+
+  /* overlay motion */
+  .dim { animation: kp-fade .2s ease both; }
+  .dim:active { transform: none; }
+  .pal { animation: kp-pop .24s cubic-bezier(.2,.8,.2,1) both; transform-origin: top center; }
+  .pal a:hover { filter: none; }
+  html.overlay-leaving .dim { opacity: 0; transition: opacity .16s ease; }
+  html.overlay-leaving .pal { opacity: 0; transform: translateY(-6px) scale(.98); transition: opacity .16s ease, transform .16s ease; }
+  .inp .q { border: 0; outline: 0; background: none; min-width: 0; }
+  .pal .body { max-height: calc(100vh - 300px); overflow-y: auto; }
+  .foot a[hidden] { display: none; }
+</style>
+</head>
+<body class="overlay">
+<div class="page">
+  <iframe class="under" src="index.html" tabindex="-1" title="대시보드"></iframe>
+  <a class="dim" href="index.html" aria-label="닫기"></a>
+  <div class="pal" role="dialog" aria-label="검색">
+    <label class="inp"><img class="ic" src="assets/srch-search.svg" alt=""><input class="q" type="text" placeholder="사용처 검색" aria-label="사용처 검색" maxlength="60" autofocus><a class="esc" href="index.html">ESC</a></label>
+    <div class="body"></div>
+    <div class="foot"><span>↑↓ 이동   Enter 열기   Esc 닫기</span><a id="all" href="expenses.html" hidden></a></div>
+  </div>
+</div>
+<script src="common.js"></script>
+<script type="module">
+import { db, q, html, $, start, won, timeLabel, thisMonth, monthNo, dayOf, icon, getCategories, getMethods, message } from "./db.js";
+
+let categories, methods, seq = 0, timer;
+const input = $(".q");
+const url = (t, word) => `expenses.html?month=${dayOf(t).slice(0, 7)}-01&q=${encodeURIComponent(word)}`;
+
+start(async () => {
+  [categories, methods] = await Promise.all([getCategories(), getMethods()]);
+  input.focus();
+  search();
+});
+
+async function search() {
+  const word = input.value.trim(), id = ++seq, body = $(".body"), all = $("#all");
+  all.hidden = !word;
+  if (!word) return (body.innerHTML = html`<div class="empty">사용처 이름을 입력해 주세요</div>`);
+  const like = `%${word.replace(/[\\%_]/g, "\\$&")}%`;
+  try {
+    const [shops, tx] = await Promise.all([
+      q(db.from("merchant_ranking").select().eq("month", thisMonth()).ilike("merchant", like).order("spent", { ascending: false }).limit(3)),
+      q(db.from("transactions").select().ilike("merchant", like).order("approved_at", { ascending: false }).limit(6)),
+    ]);
+    if (id !== seq) return; // 더 늦게 친 검색어의 결과가 우선
+    const mark = (name) => { const i = name.toLowerCase().indexOf(word.toLowerCase()); return i < 0 ? name : html`${name.slice(0, i)}<b>${name.slice(i, i + word.length)}</b>${name.slice(i + word.length)}`; };
+    const cat = (x) => categories.find((c) => c.id === x.category_id);
+    body.innerHTML = html`${shops.length > 0 && html`<div class="sec">사용처</div>`}
+      ${shops.map((s) => html`<a class="item" href="${url(Date.now(), s.merchant)}"><span class="ico"><img src="assets/srch-store.svg" alt=""></span><span class="txt"><span class="t">${mark(s.merchant)}</span><span class="s">${cat(s)?.name ?? "미분류"} · ${monthNo(s.month)} ${s.tx_count}건 · ${won(s.spent)}</span></span><img class="chev" src="assets/srch-chevron.svg" alt=""></a>`)}
+      ${tx.length > 0 && html`<div class="sec">지출 내역</div>`}
+      ${tx.map((t) => html`<a class="item" href="${url(t.approved_at, t.merchant)}"><span class="ico"><img src="${icon(cat(t))}" alt=""></span><span class="txt"><span class="t">${mark(t.merchant)}</span><span class="s">${timeLabel(t.approved_at)} · ${methods.find((m) => m.id === t.payment_method_id)?.institution_name ?? "현금 · 기타"}</span></span><span class="amt">${won(t.amount)}</span></a>`)}
+      ${!tx.length && html`<div class="empty">'${word}' 검색 결과가 없어요</div>`}`;
+    all.hidden = !tx.length;
+    all.href = url(Date.now(), word);
+    all.textContent = `이번 달 '${word}' 전체 보기`;
+    $(".item")?.classList.add("on");
+  } catch (e) { if (id === seq) body.innerHTML = html`<div class="empty">${message(e)}</div>`; }
+}
+input.oninput = () => { clearTimeout(timer); timer = setTimeout(search, 200); };
+addEventListener("keydown", (e) => {
+  if (e.key === "Escape") return $(".dim").click();
+  if (e.isComposing || !["ArrowDown", "ArrowUp", "Enter"].includes(e.key)) return;
+  const items = [...document.querySelectorAll(".item")], i = items.findIndex((a) => a.classList.contains("on"));
+  if (!items.length || (e.key === "Enter" && e.target !== input)) return;
+  e.preventDefault();
+  if (e.key === "Enter") return items[i].click();
+  const next = items[(i + (e.key === "ArrowDown" ? 1 : -1) + items.length) % items.length];
+  items[i].classList.remove("on");
+  next.classList.add("on");
+  next.scrollIntoView({ block: "nearest" });
+});
+</script>
+</body>
+</html>

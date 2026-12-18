@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>Keep(it) - 알림</title>
+<link rel="stylesheet" href="common.css">
+<style>
+  .page { height: 100vh; overflow: hidden; }
+  .under { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; pointer-events: none; }
+  .back { position: fixed; inset: 0; display: block; }
+  .panel { position: absolute; left: 964px; top: 84px; width: 420px; background: #fff; border-radius: 20px; box-shadow: 0 12px 40px #1c243329; overflow: hidden; }
+  .hd { display: flex; align-items: center; justify-content: space-between; padding: 20px 18px 12px 22px; }
+  .hd h1 { font-size: 18px; font-weight: 500; }
+  .hd div { display: flex; align-items: center; gap: 12px; font-size: 13px; font-weight: 500; color: #729cd7; }
+  .hd img { width: 18px; height: 18px; }
+  .tabs { display: flex; gap: 20px; padding: 0 22px; border-bottom: 1px solid var(--line); font-size: 14px; color: var(--ink-2); }
+  .tabs span { padding: 8px 0 10px; border-bottom: 2px solid transparent; margin-bottom: -1px; }
+  .tabs .on { color: var(--ink); font-weight: 600; border-bottom-color: var(--ink); }
+  .list { padding: 6px 10px 8px; }
+  .sec { padding: 10px 0 6px 12px; font-size: 12px; font-weight: 500; color: var(--ink-3); }
+  .n { display: flex; gap: 12px; align-items: flex-start; padding: 12px; border-radius: 14px; }
+  .n.unread { background: #e4eef966; }
+  .ico { width: 36px; height: 36px; border-radius: 18px; background: var(--surface-2); display: flex; align-items: center; justify-content: center; flex: none; }
+  .ico img { width: 18px; height: 18px; }
+  .c { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+  .c .t { font-size: 14px; font-weight: 500; color: var(--ink); }
+  .unread .t { font-weight: 600; }
+  .c .d { font-size: 13px; color: var(--ink-2); }
+  .c .w { font-size: 12px; color: var(--ink-3); }
+  .dot { width: 8px; height: 8px; flex: none; }
+  .ft { display: block; text-align: center; padding: 14px 0 16px; border-top: 1px solid var(--line); font-size: 13px; font-weight: 500; color: var(--ink-2); }
+
+  /* overlay motion */
+  .back { animation: kp-fade .2s ease both; }
+  .back:active { transform: none; }
+  .panel { animation: kp-pop .24s cubic-bezier(.2,.8,.2,1) both; transform-origin: top right; }
+  .panel a:hover { filter: none; }
+  html.overlay-leaving .back { opacity: 0; transition: opacity .16s ease; }
+  html.overlay-leaving .panel { opacity: 0; transform: translateY(-6px) scale(.98); transition: opacity .16s ease, transform .16s ease; }
+  .tabs button { padding: 8px 0 10px; border-bottom: 2px solid transparent; margin-bottom: -1px; }
+  .list { max-height: calc(100vh - 270px); overflow-y: auto; }
+  .ft { width: 100%; } .ft[hidden] { display: none; }
+</style>
+</head>
+<body class="overlay">
+<div class="page">
+  <iframe class="under" src="index.html" tabindex="-1" title="대시보드"></iframe>
+  <a class="back" href="index.html" aria-label="닫기"></a>
+  <div class="panel" role="dialog" aria-label="알림">
+    <div class="hd"><h1>알림</h1><div><button id="read-all">모두 읽음</button><a href="mypage.html" aria-label="알림 설정"><img src="assets/noti-settings.svg" alt=""></a></div></div>
+    <div class="tabs"></div>
+    <div class="list"></div>
+    <button class="ft" id="more">지난 알림 더 보기</button>
+  </div>
+</div>
+<script src="common.js"></script>
+<script type="module">
+import { db, q, html, $, start, dayOf, today, addDays, timeLabel } from "./db.js";
+
+const TYPES = {
+  budget_80: ["#e4eef9", "noti-budget", "budget.html"], budget_over: ["#fdecec", "noti-alert", "budget.html"],
+  needs_review: ["#fdf4e0", "noti-tag", "expenses.html?status=warn"], link_expiry: ["#fdecec", "noti-alert", "payments.html"],
+  weekly_report: ["#f2f5f9", "noti-report", "report.html"], budget_achieved: ["#e6f5ee", "noti-check", "budget.html"],
+};
+const ago = (ts) => {
+  const m = Math.floor((Date.now() - new Date(ts)) / 6e4);
+  return m < 1 ? "방금" : m < 60 ? `${m}분 전` : dayOf(ts) === today() ? `${Math.floor(m / 60)}시간 전` : dayOf(ts) === addDays(today(), -1) ? "어제" : timeLabel(ts).slice(0, 5);
+};
+const read = () => ({ read_at: new Date().toISOString() });
+let limit = 20, unreadOnly = false;
+
+start(async ({ refresh }) => {
+  let list = db.from("notifications").select("*", { count: "exact" }).order("created_at", { ascending: false }).limit(limit);
+  if (unreadOnly) list = list.is("read_at", null);
+  const [{ data, count, error }, unread] = await Promise.all([list, db.from("notifications").select("id", { count: "exact", head: true }).is("read_at", null)]);
+  if (error) throw error;
+  $(".tabs").innerHTML = html`<button class="${!unreadOnly && "on"}">전체</button><button class="${unreadOnly && "on"}">읽지 않음 ${unread.count}</button>`;
+  $(".tabs").querySelectorAll("button").forEach((b, i) => (b.onclick = () => { unreadOnly = i === 1; refresh(); }));
+  let last;
+  const section = (ts) => (dayOf(ts) === today() ? "오늘" : dayOf(ts) > addDays(today(), -7) ? "최근 7일" : "이전");
+  $(".list").innerHTML = html`${data.map((n) => {
+    const s = section(n.created_at), head = s !== last && html`<div class="sec">${s}</div>`, [bg, img, href] = TYPES[n.type];
+    last = s;
+    return html`${head}<a class="n ${!n.read_at && "unread"}" href="${href}" data-id="${n.id}"><span class="ico" style="background:${bg}"><img src="assets/${img}.svg" alt=""></span>
+      <span class="c"><span class="t">${n.title}</span><span class="d">${n.body}</span><span class="w">${ago(n.created_at)}</span></span>${!n.read_at && html`<img class="dot" src="assets/noti-dot.svg" alt="읽지 않음">`}</a>`;
+  })}${!data.length && html`<div class="empty">${unreadOnly ? "모두 읽었어요" : "아직 알림이 없어요"}</div>`}`;
+  document.querySelectorAll(".n.unread").forEach((a) => (a.onclick = async (e) => {
+    e.preventDefault(); // 읽음 처리를 끝내고 이동
+    await db.from("notifications").update(read()).eq("id", a.dataset.id);
+    location.assign(a.href);
+  }));
+  $("#read-all").disabled = !unread.count;
+  $("#read-all").onclick = async () => { await q(db.from("notifications").update(read()).is("read_at", null)); refresh(); };
+  $("#more").hidden = count <= data.length;
+  $("#more").onclick = () => { limit += 20; refresh(); };
+});
+addEventListener("keydown", (e) => { if (e.key === "Escape") $(".back").click(); });
+</script>
+</body>
+</html>

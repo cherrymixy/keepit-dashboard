@@ -9,9 +9,8 @@
 
 [![Live](https://img.shields.io/badge/Live-keepit--xi.vercel.app-7fa3d4?style=for-the-badge&logo=vercel&logoColor=white)](https://keepit-xi.vercel.app)
 
-![React](https://img.shields.io/badge/React_19-1d2433?style=flat-square&logo=react&logoColor=61DAFB)
-![Vite](https://img.shields.io/badge/Vite_7-1d2433?style=flat-square&logo=vite&logoColor=FFD62E)
-![CSS Modules](https://img.shields.io/badge/CSS_Modules-1d2433?style=flat-square&logo=cssmodules&logoColor=white)
+![HTML](https://img.shields.io/badge/HTML·CSS·JS-1d2433?style=flat-square&logo=html5&logoColor=white)
+![Supabase](https://img.shields.io/badge/Supabase-1d2433?style=flat-square&logo=supabase&logoColor=3FCF8E)
 ![Vercel](https://img.shields.io/badge/Vercel-1d2433?style=flat-square&logo=vercel&logoColor=white)
 
 <br />
@@ -24,15 +23,20 @@
 
 ## 화면 구성
 
-| 영역 | 내용 |
+| 화면 | 내용 |
 | --- | --- |
-| **히어로** | 이번 달 총 지출 요약, 월 예산 사용률 막대, 남은 금액·기간·하루 권장 지출, 지난달 대비 |
-| **카테고리 비중** | 식비·쇼핑·교통·카페 도넛 차트와 금액 범례 |
-| **카테고리 예산 카드** | 카테고리별 사용 금액, 사용률, 남은 예산 |
-| **월별 지출** | 최근 6개월 필수/선택 지출 누적 막대와 예산선 |
-| **요일별 지출 패턴** | 카테고리 × 요일 히트맵 (4단계) |
-| **내 결제수단** | 연동된 카드·페이 목록과 동기화 상태 |
-| **최근 지출** | 사용처 검색, 결제 상태(승인 완료 / 분류 확인 필요 / 승인 취소) 표 |
+| **로그인** | 이메일·비밀번호 로그인, 회원가입, 비밀번호 재설정 |
+| **대시보드** | 이번 달 지출과 예산, 카테고리 비중, 월별 지출, 요일별 패턴, 최근 지출 |
+| **지출 내역** | 검색·필터, 직접 추가, 자동 분류, 내보내기 |
+| **예산 관리 · 리포트** | 월 예산 설정과 월별 지출 분석 |
+| **결제수단** | 카드사 연결과 동기화, 직접 등록 |
+| **알림 · 검색 · 마이페이지** | 예산 알림, 지출 검색, 카테고리와 계정 관리 |
+
+## 연결한 API
+
+- **Supabase** — 로그인, 데이터베이스(RLS), Edge Functions
+- **CODEF 샌드박스** — 카드 연결. 데모용이라 가상 카드와 예시 지출이 들어옵니다
+- **카카오 로컬** — 사용처 이름으로 업종을 찾아 미분류 지출을 자동 분류
 
 ## 마이크로 인터랙션
 
@@ -47,27 +51,23 @@
 
 ## 시작하기
 
+빌드 과정이 없는 정적 사이트입니다.
+
 ```bash
-npm install
-npm run dev      # http://localhost:5173
-npm run build    # dist/ 로 빌드
+npm run dev      # http://127.0.0.1:5173/index.html
+node --test supabase/functions/card-link/approvals.test.mjs supabase/functions/classify/places.test.mjs
 ```
+
+자동 분류에는 Supabase Edge Function Secrets에 `KAKAO_REST_API_KEY`가 필요합니다.
 
 ## 폴더 구조
 
 ```
-src/
-├── App.jsx              # 페이지 레이아웃 (히어로 배경 + 콘텐츠)
-├── index.css            # 디자인 토큰, 공통 인터랙션
-├── useInView.js         # 화면 진입 감지 훅
-├── utils.js             # 금액 포맷 (won)
-├── data/mock.js         # 화면에 쓰는 목업 데이터
-└── components/
-    ├── Gnb / Hero / BudgetBar
-    ├── Bento            # 카드 그리드
-    ├── CategoryShare / CategoryCards / MonthlySpending
-    ├── WeekdayPattern / PaymentMethods / RecentSpending
-    └── CountUp          # 숫자 카운트업
+*.html                   # 화면별 페이지
+common.css / common.js   # 공통 스타일, 내비게이션, 화면 전환
+db.js                    # Supabase 연결과 공통 UI
+supabase/migrations/     # DB 스키마
+supabase/functions/      # card-link(CODEF), classify(카카오 로컬)
 ```
 
-> 모든 데이터는 `src/data/mock.js`의 목업 데이터입니다. 레이아웃은 1440px 데스크톱 기준입니다.
+> 레이아웃은 1440px 데스크톱 기준입니다.

@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><title>Keep(it) · 마이페이지</title><link rel="stylesheet" href="common.css"><style>
+.hero{padding:63px 56px 0}
+.hero-in{display:flex;align-items:flex-end;justify-content:space-between}
+.hero-meta{display:flex;gap:10px;align-items:center;font-size:14px;line-height:1.4;letter-spacing:-.14px;color:rgba(255,255,255,.85)}
+.hero-meta .sep{opacity:.5}
+.hero-meta .sync{display:flex;gap:6px;align-items:center}
+.hero-meta .sync img{width:14px;height:14px}
+.hero-left{display:flex;flex-direction:column;gap:14px}
+.hero h1{font-weight:300;font-size:60px;line-height:1.18;letter-spacing:-1.8px;color:#fff;white-space:nowrap}
+.hero h1 b{font-weight:500}
+.chips{display:flex;gap:10px}
+.chip-sum{background:rgba(255,255,255,.7);border-radius:16px;padding:12px 18px;display:flex;flex-direction:column;gap:2px;white-space:nowrap}
+.chip-sum span{font-size:13px;color:var(--ink-2)}
+.chip-sum strong{font-size:18px;font-weight:500;color:var(--ink)}
+.card{background:#fff;border-radius:20px}
+.pill{display:inline-flex;align-items:center;border-radius:6px;padding:3px 8px;font-size:12px;font-weight:600;white-space:nowrap}
+.pill.g{background:#e6f5ee;color:#1f9d63}
+.pill.r{background:#fdecec;color:#e5484d}
+
+.body{padding:113px 56px 80px}
+.cols{display:flex;gap:16px;align-items:flex-start}
+.side{width:300px;flex:none;padding:28px 16px 16px;display:flex;flex-direction:column;gap:4px}
+.prof{display:flex;flex-direction:column;align-items:center;gap:6px;padding-bottom:20px}
+.avatar{width:72px;height:72px;border-radius:36px;background:linear-gradient(90deg,#a9cbf0,#6f9ad6);color:#fff;font-size:28px;font-weight:500;display:flex;align-items:center;justify-content:center;margin-bottom:4px}
+.prof .nm{font-size:18px;font-weight:500;color:var(--ink)}
+.prof .em{font-size:13px;color:var(--ink-2)}
+.btn{background:var(--surface-2);border-radius:10px;padding:8px 14px;font-size:13px;font-weight:600;color:var(--ink);white-space:nowrap}
+.prof .btn{margin-top:6px}
+.hr{height:1px;background:var(--line);margin-bottom:8px}
+.menu{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:12px;font-size:15px;color:var(--ink)}
+.menu img{width:18px;height:18px}
+.menu.on{background:rgba(228,238,249,.7);color:#729cd7;font-weight:600}
+.menu.out{color:#e5484d}
+.right{flex:1;min-width:0;display:flex;flex-direction:column;gap:16px}
+.sec{padding:24px 28px 12px}
+.sec h2{font-size:18px;font-weight:500}
+.row{display:flex;align-items:center;gap:16px;padding:18px 0}
+.row+.row{border-top:1px solid var(--line)}
+.row .t{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.row .t b{font-size:15px;font-weight:500}
+.row .t span{font-size:13px;color:var(--ink-2)}
+.row .r{display:flex;gap:8px;align-items:center}
+.tog{width:44px;height:26px;flex:none}
+.sel{display:flex;gap:8px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:8px 10px 8px 14px;font-size:14px;font-weight:500}
+.sel img{width:16px;height:16px}
+.seg{display:flex;gap:4px;background:var(--surface-2);border-radius:10px;padding:4px}
+.seg button{padding:6px 14px;border-radius:8px;font-size:13px;color:var(--ink-2)}
+.seg button.on{background:#fff;color:var(--ink);font-weight:600}
+.leave{border:1px solid var(--line);border-radius:20px;padding:20px 28px;display:flex;align-items:center;justify-content:space-between}
+.leave .t{display:flex;flex-direction:column;gap:3px}
+.leave .t b{font-size:15px;font-weight:500}
+.leave .t span{font-size:13px;color:var(--ink-2)}
+.leave .btn{background:none;border:1.5px solid #fdecec;color:#e5484d}
+button.menu{width:100%;text-align:left}.sec{scroll-margin-top:24px}.avatar{flex:none}
+</style></head>
+<body class="loading"><div class="page"><div class="hero-bg"></div><header id="gnb"></header>
+<section class="hero"></section>
+<main class="body"><div class="cols">
+<aside class="card side">
+<div class="prof"><div class="avatar"></div><div class="nm"></div><div class="em"></div></div>
+<div class="hr"></div>
+<a class="menu" href="#account"><img src="assets/my-user.svg" alt="">계정 정보</a>
+<a class="menu" href="#notify"><img src="assets/my-bell.svg" alt="">알림 설정</a>
+<a class="menu" href="#categories"><img src="assets/my-tag.svg" alt="">카테고리 관리</a>
+<button class="menu" id="export"><img src="assets/my-download.svg" alt="">데이터 내보내기</button>
+<button class="menu out" id="logout"><img src="assets/my-logout.svg" alt="">로그아웃</button>
+</aside>
+<div class="right">
+<section class="card sec" id="account"></section>
+<section class="card sec" id="notify"></section>
+<section class="card sec" id="categories"></section>
+<section class="leave"><div class="t"><b>회원 탈퇴</b><span>탈퇴하면 지출 기록과 결제수단 정보가 모두 삭제되고 되돌릴 수 없어요</span></div><button class="btn" id="leave">탈퇴하기</button></section>
+</div></div></main>
+</div>
+<script src="common.js"></script>
+<script type="module">
+import { db, q, html, $, start, today, dayLabel, getCategories, icon, dialog, categoryDialog, exportCsv, signOut, toast, message, fail } from "./db.js";
+
+const NOTIFY = [
+  ["notify_budget_80", "예산 80% 도달", "이번 달 예산이나 카테고리 예산의 80%를 쓰면 알려드려요"],
+  ["notify_budget_over", "예산 초과", "총 예산이나 카테고리 예산을 넘으면 바로 알려드려요"],
+  ["notify_needs_review", "분류 확인 필요", "카테고리를 정하지 않은 지출이 생기면 알려드려요"],
+  ["notify_weekly_report", "주간 리포트", "매주 월요일 오전 9시에 지난주 지출을 정리해 드려요"],
+];
+
+start(async ({ user, profile, name, refresh }) => {
+  const [stats, categories] = await Promise.all([q(db.from("profile_stats").select().single()), getCategories()]);
+  $(".hero").innerHTML = html`<div class="hero-in"><div class="hero-left"><div class="hero-meta"><span>${dayLabel(today())}</span></div><h1>${name}님, 키핏과 함께한 지<br><b>${stats.days_with_keepit}일</b>째예요</h1></div>
+    <div class="chips"><div class="chip-sum"><span>기록한 지출</span><strong>${stats.tx_count}건</strong></div><div class="chip-sum"><span>예산 달성</span><strong>${stats.budgets_achieved}번</strong></div><div class="chip-sum"><span>결제수단</span><strong>${stats.linked_methods}개</strong></div></div></div>`;
+  $(".avatar").textContent = name[0];
+  $(".nm").textContent = name;
+  $(".em").textContent = user.email;
+
+  const row = (title, text, id) => html`<div class="row"><div class="t"><b>${title}</b><span>${text}</span></div><button class="btn" id="${id}" aria-label="${title} 변경">변경</button></div>`;
+  $("#account").innerHTML = html`<h2>계정 정보</h2>${row("이름", name, "e-name")}${row("학교", profile.school ?? "등록하면 같은 학교 평균과 비교할 수 있어요", "e-school")}${row("이메일", user.email, "e-email")}${row("비밀번호", "8자 이상", "e-password")}`;
+
+  const save = (patch) => q(db.from("profiles").update(patch).eq("id", user.id));
+  $("#e-name").onclick = () => dialog({ title: "이름 변경", body: html`<label>이름<input name="v" required maxlength="20" value="${name}"></label>`,
+    async onSubmit(f) { const v = f.get("v").trim(); if (!v) throw fail("이름을 입력해 주세요"); await save({ name: v }); toast("이름을 변경했어요"); refresh(); } });
+  $("#e-school").onclick = () => dialog({ title: "학교 변경", body: html`<label>학교<input name="v" maxlength="40" value="${profile.school}" placeholder="예) 고려대학교 세종캠퍼스"></label><p class="hint">같은 이름으로 등록한 사용자끼리 평균만 비교해요. 개인 지출은 공개되지 않아요.</p>`,
+    async onSubmit(f) { await save({ school: f.get("v").trim().replace(/\s+/g, " ") || null }); toast("학교를 저장했어요"); refresh(); } });
+  $("#e-email").onclick = () => dialog({ title: "이메일 변경", body: html`<label>새 이메일<input name="v" type="email" required></label><p class="hint">메일로 보낸 링크를 확인하면 변경돼요.</p>`,
+    async onSubmit(f) { await q(db.auth.updateUser({ email: f.get("v").trim() }, { emailRedirectTo: new URL("index.html", location.href).href })); toast("확인 메일을 보냈어요"); } });
+  $("#e-password").onclick = () => dialog({ title: "비밀번호 변경", body: html`<label>현재 비밀번호<input name="old" type="password" required autocomplete="current-password"></label><label>새 비밀번호<input name="v" type="password" required minlength="8" autocomplete="new-password" placeholder="8자 이상"></label>`,
+    async onSubmit(f) {
+      await q(db.auth.signInWithPassword({ email: user.email, password: f.get("old") })).catch((e) => { throw e.code === "invalid_credentials" ? fail("현재 비밀번호가 맞지 않아요") : e; });
+      await q(db.auth.updateUser({ password: f.get("v") }));
+      toast("비밀번호를 변경했어요");
+    } });
+
+  $("#notify").innerHTML = html`<h2>알림 설정</h2>${NOTIFY.map(([key, title, text]) => html`<div class="row"><div class="t"><b>${title}</b><span>${text}</span></div><button role="switch" aria-checked="${String(profile[key])}" aria-label="${title}" data-key="${key}"><img class="tog" src="assets/my-toggle-${profile[key] ? "on" : "off"}.svg" alt=""></button></div>`)}`;
+  document.querySelectorAll("[data-key]").forEach((b) => (b.onclick = async () => {
+    b.disabled = true;
+    try { await save({ [b.dataset.key]: !profile[b.dataset.key] }); await refresh(); } catch (e) { toast(message(e)); b.disabled = false; }
+  }));
+
+  $("#categories").innerHTML = html`<h2>카테고리 관리</h2>${categories.map((c) => html`<div class="row"><img src="${icon(c)}" width="18" height="18" alt=""><div class="t"><b>${c.name}</b><span>${c.kind === "essential" ? "필수 지출" : "선택 지출"}</span></div><button class="btn" data-cat="${c.id}" aria-label="${c.name} 수정">수정</button></div>`)}
+    <div class="row"><button class="btn" id="add-cat">+ 카테고리 추가</button></div>`;
+  document.querySelectorAll("[data-cat]").forEach((b) => (b.onclick = () => categoryDialog({ category: categories.find((c) => c.id === b.dataset.cat), onDone: refresh })));
+  $("#add-cat").onclick = () => categoryDialog({ count: categories.length, onDone: refresh });
+
+  $("#leave").onclick = () => dialog({ title: "정말 탈퇴할까요?", submit: "탈퇴하기", danger: true,
+    body: html`<p class="text">모든 기록이 바로 삭제되고 되돌릴 수 없어요. 계속하려면 이메일 주소를 입력해 주세요.</p><label>${user.email}<input name="v" required autocomplete="off"></label>`,
+    async onSubmit(f) {
+      if (f.get("v").trim().toLowerCase() !== user.email.toLowerCase()) throw fail("이메일 주소가 일치하지 않아요");
+      await q(db.rpc("delete_my_account"));
+      await signOut();
+    } });
+});
+$("#logout").onclick = signOut;
+$("#export").onclick = async () => { try { await exportCsv(null, null, "keepit-전체.csv"); } catch (e) { toast(message(e)); } };
+</script>
+</body></html>

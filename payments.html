@@ -1,0 +1,175 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><title>Keep(it) · 결제수단 연동</title><link rel="stylesheet" href="common.css"><style>
+.hero{padding:63px 56px 0}
+.hero-head{display:flex;align-items:flex-end;justify-content:space-between}
+.hero-l{display:flex;flex-direction:column;gap:14px}
+.meta{display:flex;gap:10px;align-items:center;font-size:14px;line-height:1.4;letter-spacing:-.14px;color:rgba(255,255,255,.85)}
+.meta .sep{opacity:.5}.meta .sync{display:flex;gap:6px;align-items:center}.meta img{width:14px;height:14px}
+h1{font-size:60px;font-weight:300;line-height:1.18;letter-spacing:-1.8px;color:#fff;white-space:nowrap}
+h1 b{font-weight:500}
+.sums{display:flex;gap:10px}
+.sum{background:rgba(255,255,255,.7);border-radius:16px;padding:12px 18px;display:flex;flex-direction:column;gap:2px}
+.sum span{font-size:13px;color:var(--ink-2)}.sum b{font-size:18px;font-weight:500;color:var(--ink)}
+.body{padding:113px 56px 80px;display:flex;flex-direction:column;gap:24px}
+.toolbar{display:flex;align-items:center;justify-content:space-between}
+.toolbar h2{font-size:20px;font-weight:500}.toolbar p{font-size:14px;color:var(--ink-2);margin-top:2px}
+.btn-all{background:#fff;border-radius:12px;padding:12px 20px;display:flex;gap:8px;align-items:center;font-size:15px;font-weight:600;color:var(--brand)}
+.btn-all img{width:16px;height:16px}
+.list{display:flex;gap:16px;align-items:stretch}
+.pcard{flex:1 1 0;min-width:0;background:#fff;border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:16px}
+.card{position:relative;height:188px;border-radius:16px;padding:16px 18px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;color:#fff}
+.card.dark{background:linear-gradient(154.77deg,#3b4d6b 0%,#1f2a3d 100%)}
+.card.blue{background:linear-gradient(180deg,#a9cbf0,#6f9ad6)}
+.deco{position:absolute;left:266px;top:-20px;width:90px;height:90px;border-radius:12px;background:rgba(255,255,255,.08)}
+.card-top{display:flex;gap:8px;align-items:center;position:relative}.card-top img{width:16px;height:16px}
+.badge{background:#fff;color:var(--ink);font-size:11px;font-weight:500;line-height:1.4;letter-spacing:-.11px;padding:2px 8px;border-radius:6px}
+.card-bot{display:flex;align-items:flex-end;justify-content:space-between;position:relative}
+.cn{font-size:11px;line-height:1.3;letter-spacing:-.11px;margin-bottom:2px}.cnum{font-size:15px;font-weight:500;line-height:1.4;letter-spacing:.3px}
+.ck{font-size:11px;line-height:1.4;letter-spacing:-.11px}
+.info{display:flex;flex-direction:column;gap:12px;font-size:14px}
+.info>div{display:flex;justify-content:space-between}.k{color:var(--ink-2)}.v{font-weight:500}.info b{font-weight:600}
+.act{display:flex;gap:8px;align-items:center}
+.btn-sync{flex:1;background:var(--surface-2);border-radius:12px;padding:10px 16px;display:flex;gap:6px;align-items:center;justify-content:center;font-size:14px;font-weight:600}
+.btn-sync img{width:16px;height:16px}
+.btn-off{padding:10px 16px;font-size:14px;font-weight:500;color:#e5484d}
+.add{flex:1 1 0;min-width:0;background:rgba(255,255,255,.6);border:1.5px dashed #c9d6e6;border-radius:20px;display:flex;flex-direction:column;gap:10px;align-items:center;justify-content:center}
+.add-ic{width:48px;height:48px;border-radius:24px;background:var(--brand-tint);display:flex;align-items:center;justify-content:center}.add-ic img{width:22px;height:22px}
+.add p{font-size:16px;font-weight:500}.add small{font-size:13px;color:var(--ink-2)}
+.fin{background:#fff;border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:16px}
+.fin-h{display:flex;align-items:center;justify-content:space-between}
+.fin-h h3{font-size:18px;font-weight:500}.fin-h p{font-size:13px;color:var(--ink-3);margin-top:2px}
+.seg{display:flex;gap:4px;padding:4px;border-radius:12px;background:var(--surface-2)}
+.seg button{padding:7px 14px;border-radius:9px;font-size:13px;color:var(--ink-2)}.seg .on{background:#fff;color:var(--ink);font-weight:600}
+.grid-row{display:flex;gap:12px}
+.bank{flex:1 1 0;min-width:0;border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:flex;gap:12px;align-items:center}
+.bank-ic{width:40px;height:40px;border-radius:20px;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:600}
+.bank-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.bank-n{font-size:15px;font-weight:500;white-space:nowrap}.bank-s{font-size:12px;color:var(--ink-3)}
+.chip-on{background:#e6f5ee;color:#1f9d63;font-size:12px;font-weight:600;padding:3px 8px;border-radius:6px}
+.btn-conn{background:var(--surface-2);font-size:13px;font-weight:600;padding:6px 12px;border-radius:8px}
+.notice{background:rgba(228,238,249,.6);border-radius:14px;padding:16px 20px;display:flex;gap:12px;align-items:center;font-size:14px;color:var(--ink-2)}
+.notice img{width:20px;height:20px}
+.list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.add{min-height:240px}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.btn-off{padding-left:0}.info .v{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.info>div{gap:12px}.info .k{flex:none}
+.badge.test{background:rgba(255,255,255,.2);color:#fff}
+.dlg ul{padding-left:18px}.dlg .manual{align-self:flex-start;font-size:14px;font-weight:600;color:var(--brand-strong)}
+.picks{display:flex;flex-direction:column;gap:8px}.dlg .pick{flex-direction:row;align-items:center;gap:12px;padding:14px 16px;border:1px solid var(--line);border-radius:14px;cursor:pointer}
+.dlg .pick:has(:checked){border-color:var(--brand-strong);background:var(--brand-tint)}.dlg .pick:has(:disabled){opacity:.5}
+.dlg .pick input{width:18px;height:18px;flex:none;accent-color:var(--brand-strong)}.pick span{display:flex;flex-direction:column;gap:2px;font-size:13px;font-weight:400}.pick b{font-size:15px;font-weight:500;color:var(--ink)}
+dialog.fin{width:960px;max-width:calc(100vw - 48px);max-height:calc(100vh - 48px);margin:auto;padding:28px;border:0;color:var(--ink);box-shadow:0 24px 64px #1c243338}
+dialog.fin:not([open]){display:none}dialog.fin::backdrop{background:#1d243366}body .page>.body>dialog.fin{animation:kp-pop .24s var(--ease-out) both}
+dialog.fin .grid{grid-template-columns:repeat(3,minmax(0,1fr));align-content:start;min-height:228px}
+.fin-r{display:flex;gap:12px;align-items:center}.fin-x{width:36px;height:36px;display:flex;align-items:center;justify-content:center}.fin-x img{width:20px;height:20px}
+.add:hover{background:#fff}.notice b{font-weight:600;color:var(--ink)}
+</style></head>
+<body class="loading"><div class="page"><div class="hero-bg"></div><header id="gnb" data-active="payments"></header>
+<section class="hero"></section>
+<main class="body">
+<div class="toolbar"><div><h2>내 결제수단</h2><p>지출을 기록할 때 어떤 수단으로 썼는지 나눠 볼 수 있어요</p></div></div>
+<div class="list"></div>
+<dialog class="fin" id="fin" aria-labelledby="fin-title"><div class="fin-h"><div><h3 id="fin-title">결제수단 추가</h3><p>사용하는 금융사를 골라 주세요</p></div><div class="fin-r"><div class="seg"></div><button class="fin-x" aria-label="닫기"><img src="assets/srch-clear.svg" alt=""></button></div></div><div class="grid"></div></dialog>
+<div class="notice"><img src="assets/pay-icon-shield.svg" alt=""><p><b>지금은 데모 버전이에요.</b> 카드사를 연결하면 실제 내역이 아닌 가짜 데이터(가상 카드와 예시 지출)가 들어와요. 카드사 아이디·비밀번호와 카드 번호 전체는 받지 않아요.</p></div>
+</main>
+</div>
+<script src="common.js"></script>
+<script type="module">
+import { db, q, html, $, start, won, sum, today, dayLabel, timeLabel, KIND, getMethods, dialog, toast, fail, message, invoke } from "./db.js";
+
+const TYPES = [["card", "카드사"], ["easy_pay", "간편결제"], ["bank", "은행 계좌"]];
+const TINTS = ["#dbe7f7", "#f6ead7", "#e3e9f0", "#e8e2f6", "#dff1ea", "#f7e1e3", "#f3f0d9", "#e0eef5"];
+let type = "card";
+const fin = $("#fin");
+$(".fin-x").onclick = () => fin.close();
+fin.onclick = (e) => { if (e.target === fin) fin.close(); }; // 바깥 영역 클릭
+
+start(async ({ refresh }) => {
+  const [methods, institutions] = await Promise.all([getMethods(), q(db.from("institutions").select().order("sort_order"))]);
+  $(".hero").innerHTML = html`<div class="hero-head"><div class="hero-l"><div class="meta"><span>${dayLabel(today())}</span></div>
+    <h1>${methods.length ? html`결제수단 <b>${methods.length}개</b>를<br>쓰고 있어요` : html`결제수단을<br><b>추가해 보세요</b>`}</h1></div>
+    <div class="sums"><div class="sum"><span>이번 달 사용</span><b>${won(sum(methods, "month_spent"))}</b></div></div></div>`;
+
+  $(".list").innerHTML = html`${methods.map((m, i) => html`<div class="pcard"><div class="card ${i % 2 ? "blue" : "dark"}">${i % 2 === 1 && html`<div class="deco"></div>`}<div class="card-top"><img src="assets/pay-icon-nfc.svg" alt="">${m.last_synced_at && html`<span class="badge">연동됨</span><span class="badge test">테스트 데이터</span>`}</div>
+      <div class="card-bot"><div><p class="cn">${m.institution_name} ${m.product_name}</p><p class="cnum">**** ${m.last4}</p></div><p class="ck">${KIND[m.kind]}</p></div></div>
+    <div class="info"><div><span class="k">이번 달 사용</span><b>${won(m.month_spent)}</b></div><div><span class="k">최근 지출</span><span class="v">${m.last_approved_at ? `${timeLabel(m.last_approved_at)} · ${m.last_merchant}` : "없음"}</span></div>${m.last_synced_at && html`<div><span class="k">마지막 동기화</span><span class="v">${timeLabel(m.last_synced_at)}</span></div>`}</div>
+    <div class="act">${m.last_synced_at && html`<button class="btn-sync" data-sync="${m.id}"><img src="assets/pay-icon-sync.svg" alt=""><span>지금 동기화</span></button>`}<button class="btn-off" data-del="${m.id}">${m.last_synced_at ? "연동 해제" : "삭제"}</button></div></div>`)}
+    <button class="add" id="open-fin"><div class="add-ic"><img src="assets/pay-icon-plus.svg" alt=""></div><p>결제수단 추가</p><small>카드 · 간편결제 · 은행 계좌</small></button>`;
+  document.querySelectorAll("[data-del]").forEach((b) => (b.onclick = () => {
+    const m = methods.find((x) => x.id === b.dataset.del);
+    const linked = !!m.last_synced_at;
+    dialog({
+      title: linked ? "카드 연동 해제" : "결제수단 삭제", submit: linked ? "연동 해제" : "삭제", danger: true,
+      body: html`<p class="text">${linked ? `${m.institution_name} ${m.product_name} 연동을 해제할까요? 이 카드로 가져온 테스트 지출도 함께 지워요.` : `${m.institution_name} ${m.last4}를 삭제할까요? 기록한 지출은 그대로 남고 결제수단만 '현금 · 기타'로 바뀌어요.`}</p>`,
+      async onSubmit() {
+        if (linked) await q(db.from("transactions").delete().eq("payment_method_id", m.id).eq("source", "sync"));
+        await q(db.from("payment_methods").delete().eq("id", m.id));
+        toast(linked ? "연동을 해제했어요" : "결제수단을 삭제했어요");
+        refresh();
+      },
+    });
+  }));
+
+  $("#open-fin").onclick = () => fin.showModal();
+  document.querySelectorAll("[data-sync]").forEach((b) => (b.onclick = async () => {
+    b.disabled = true;
+    $("span", b).textContent = "가져오는 중";
+    try {
+      const { added } = await invoke("card-link", { action: "sync", payment_method_id: b.dataset.sync });
+      toast(added ? `새 지출 ${added}건을 가져왔어요` : "새로 가져올 지출이 없어요");
+      await refresh();
+    } catch (e) { toast(message(e)); b.disabled = false; $("span", b).textContent = "지금 동기화"; }
+  }));
+
+  // 카드사 연결: 동의 → 보유카드 조회 → 카드 선택 → 지출 가져오기
+  const connect = (i) => {
+    const dlg = dialog({
+      title: `${i.name} 연결`, submit: "카드 불러오기",
+      body: html`<p class="text">테스트 서버(CODEF 샌드박스)의 가상 카드를 연결해요. 카드사 로그인은 필요 없고, 실제 카드 정보는 가져오지 않아요.</p>
+        <ul class="text"><li>디자인과 학생의 최근 두 달 예시 지출이 추가돼요</li><li>재료비·출력비를 모으는 '전공' 카테고리가 생겨요</li><li>연동을 해제하면 예시 지출도 지워져요</li></ul>
+        <button type="button" class="manual">직접 등록하기</button>`,
+      async onSubmit() {
+        const { connected_id, cards } = await invoke("card-link", { action: "cards", institution_id: i.id });
+        const has = (c) => methods.some((m) => m.last_synced_at && m.institution_id === i.id && m.product_name === c.name);
+        const first = cards.findIndex((c) => !has(c));
+        if (first < 0) throw fail("불러온 카드를 모두 연결했어요");
+        dialog({
+          title: "연결할 카드를 골라 주세요", submit: "연결하고 지출 가져오기",
+          body: html`<div class="picks">${cards.map((c, n) => html`<label class="pick"><input type="radio" name="card" value="${c.name}" ${n === first && "checked"} ${has(c) && "disabled"}><span><b>${c.name}</b>**** ${c.last4} · ${KIND[c.kind]}${has(c) && " · 연동됨"}</span></label>`)}</div>`,
+          async onSubmit(f) {
+            const { added } = await invoke("card-link", { action: "link", institution_id: i.id, connected_id, card_name: f.get("card") });
+            toast(`카드를 연결하고 지출 ${added}건을 가져왔어요`);
+            await refresh();
+            scrollTo({ top: 0, behavior: "smooth" });
+          },
+        });
+      },
+    });
+    $(".manual", dlg).onclick = () => { dlg.close(); addManually(i); };
+  };
+  const addManually = (i) => {
+    dialog({
+      title: `${i.name} 추가`, submit: "추가",
+      body: html`<label>이름<input name="product_name" required maxlength="20" placeholder="${i.type === "card" ? "예) Deep Dream" : "예) 생활비"}"></label>
+        <div class="two"><label>번호 뒤 4자리<input name="last4" required inputmode="numeric" pattern="[0-9]{4}" maxlength="4" title="숫자 4자리" autocomplete="off"></label>
+        ${i.type === "card" && html`<label>종류<select name="kind"><option value="check">체크</option><option value="credit">신용</option></select></label>`}</div>`,
+      async onSubmit(f) {
+        const product_name = f.get("product_name").trim();
+        if (!product_name) throw fail("이름을 입력해 주세요");
+        await q(db.from("payment_methods").insert({ institution_id: i.id, product_name, last4: f.get("last4"), kind: f.get("kind") ?? i.type, auto_sync: false }));
+        toast("결제수단을 추가했어요");
+        refresh();
+      },
+    });
+  };
+  const drawInstitutions = () => {
+    const of = (t) => institutions.filter((i) => i.type === t);
+    $(".seg").innerHTML = html`${TYPES.map(([t, label]) => html`<button class="${t === type && "on"}" data-type="${t}">${label} ${of(t).length}</button>`)}`;
+    document.querySelectorAll("[data-type]").forEach((b) => (b.onclick = () => { type = b.dataset.type; drawInstitutions(); }));
+    $(".grid").innerHTML = html`${of(type).map((i, n) => html`<div class="bank"><div class="bank-ic" style="background:${TINTS[n % TINTS.length]}">${i.badge}</div><div class="bank-t"><p class="bank-n">${i.name}</p><p class="bank-s">${i.products}</p></div>
+      ${methods.some((m) => m.institution_id === i.id) && html`<span class="chip-on">추가됨</span>`}<button class="btn-conn" data-add="${i.id}" aria-label="${i.name} ${i.codef_code ? "연결" : "추가"}">${i.codef_code ? "연결" : "추가"}</button></div>`)}`;
+    document.querySelectorAll("[data-add]").forEach((b) => (b.onclick = () => {
+      const i = institutions.find((x) => x.id === b.dataset.add);
+      fin.close();
+      (i.codef_code ? connect : addManually)(i);
+    }));
+  };
+  drawInstitutions();
+});
+</script>
+</body></html>

@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><title>Keep(it) · 지출 내역</title><link rel="stylesheet" href="common.css">
+<style>
+.hero{padding:63px 56px 0}
+.hero-head{display:flex;align-items:flex-end;justify-content:space-between}
+.hero-l{display:flex;flex-direction:column;gap:14px}
+.meta{display:flex;gap:10px;align-items:center;font-size:14px;line-height:1.4;letter-spacing:-.14px;color:rgba(255,255,255,.85)}
+.meta .sep{opacity:.5}.meta .sync{display:flex;gap:6px;align-items:center}.meta img{width:14px;height:14px}
+h1{font-size:60px;font-weight:300;line-height:1.18;letter-spacing:-1.8px;color:#fff}
+h1 b{font-weight:500}
+.sum{display:flex;gap:10px}
+.sum div{background:rgba(255,255,255,.7);border-radius:16px;padding:12px 18px;display:flex;flex-direction:column;gap:2px;font-size:13px;color:var(--ink-2)}
+.sum b{font-size:18px;font-weight:500;color:var(--ink)}
+.body{padding:113px 56px 80px;display:flex;flex-direction:column;gap:24px}
+.toolbar{display:flex;justify-content:space-between;align-items:center}
+.month{display:flex;gap:6px;align-items:center}
+.ib{width:40px;height:40px;border-radius:12px;background:#fff;display:flex;align-items:center;justify-content:center}
+.ib img{width:20px;height:20px}.ib.dim{opacity:.4}
+.month span{padding:0 8px;font-size:16px;font-weight:600;line-height:1.4;letter-spacing:-.16px}
+.acts{display:flex;gap:10px}
+.btn{background:#fff;border-radius:12px;padding:12px 20px;display:flex;gap:8px;align-items:center;font-size:15px;font-weight:600;color:var(--brand)}
+.btn img{width:16px;height:16px}
+.card{background:#fff;border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:16px}
+.filter{display:flex;justify-content:space-between;align-items:center}
+.tabs{display:flex;gap:8px}
+.tab{display:flex;gap:6px;align-items:center;padding:8px 14px;border-radius:999px;background:var(--surface-2);font-size:14px;font-weight:500;color:var(--ink)}
+.tab span{font-size:13px;font-weight:400;color:var(--ink-3)}
+.tab.on{background:var(--ink);color:#fff;font-weight:600}.tab.on span{color:rgba(255,255,255,.7)}
+.fr{display:flex;gap:8px;align-items:center}
+.search{width:240px;height:40px;border:1px solid var(--line);border-radius:10px;padding:0 14px;display:flex;gap:8px;align-items:center;font-size:14px;letter-spacing:-.14px;color:var(--ink-3)}
+.search img{width:16px;height:16px}
+.dd{border:1px solid var(--line);border-radius:8px;padding:10px 12px 10px 14px;display:flex;gap:4px;align-items:center;font-size:13px;line-height:1.4;letter-spacing:-.13px}
+.dd img{width:14px;height:14px}
+.table{border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.th{background:var(--surface-2);height:44px;padding:0 16px;display:flex;align-items:center;font-size:13px;line-height:1.4;letter-spacing:-.13px;color:var(--ink-3)}
+.th .n,.name{flex:1 0 0;min-width:1px}
+.cat,.th .cat,.c-cat{width:100px;flex:none}.pay,.c-pay{width:110px;flex:none}.amt,.c-amt{width:94px;flex:none;text-align:right}
+.gap{width:16px;flex:none}.st,.c-st{width:130px;flex:none}.dt,.c-dt{width:120px;flex:none}.th i{width:18px;flex:none}
+.grp{background:rgba(242,245,249,.5);border-top:1px solid var(--line);padding:10px 16px;display:flex;justify-content:space-between;font-size:13px}
+.gd{font-weight:500}.gs{color:var(--ink-2)}
+.row{height:56px;border-top:1px solid var(--line);padding:0 16px;display:flex;align-items:center;font-size:14px;line-height:1.4;letter-spacing:-.14px;color:var(--ink-2)}
+.name{display:flex;gap:10px;align-items:center;font-weight:500;color:var(--ink)}
+.ico{width:32px;height:32px;border-radius:9px;background:var(--surface-2);display:flex;align-items:center;justify-content:center}
+.ico img{width:16px;height:16px}
+.c-amt{font-weight:500;color:var(--ink)}.c-amt.cancel{text-decoration:line-through;color:var(--ink-3)}
+.c-st{display:flex;gap:6px;align-items:center;font-size:13px;letter-spacing:-.13px;color:var(--ink)}
+.c-st img{width:6px;height:6px}
+.more{width:18px;height:18px;display:flex}.more img{width:18px;height:18px}
+.pager{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--ink-2)}
+.pg{display:flex;gap:4px;align-items:center}
+.pg a,.pg button{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:13px;color:var(--ink-2)}
+.pg .on{background:var(--ink);color:#fff;font-weight:600}.pg img{width:16px;height:16px}
+.search input{flex:1;min-width:0;border:0;outline:0;background:none;color:var(--ink)}.search:focus-within{border-color:var(--brand)}
+select.dd{background:#fff;padding:9px 8px 9px 10px;max-width:150px}
+.ell{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}.row .c-cat,.row .c-pay{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding-right:8px}
+.tabs{flex-wrap:wrap}.fr{flex:none}.filter{gap:16px}
+</style></head>
+<body class="loading"><div class="page"><div class="hero-bg"></div><header id="gnb" data-active="expenses"></header>
+<section class="hero"></section>
+<main class="body">
+<div class="toolbar"><div class="month"></div>
+<div class="acts"><button class="btn" id="classify"><img src="assets/exp-sync.svg" alt="">자동 분류</button><button class="btn" id="export"><img src="assets/exp-download.svg" alt="">엑셀 내보내기</button><button class="btn" id="add"><img src="assets/exp-plus.svg" alt="">직접 추가</button></div></div>
+<div class="card">
+<div class="filter"><div class="tabs"></div>
+<div class="fr"><label class="search"><img src="assets/exp-search.svg" alt=""><input id="q" type="search" placeholder="사용처 검색" aria-label="사용처 검색"></label>
+<select class="dd" id="method" aria-label="결제수단"></select>
+<select class="dd" id="status" aria-label="상태"><option value="">상태 전체</option><option value="ok">승인 완료</option><option value="warn">분류 확인 필요</option><option value="cancel">취소</option></select>
+<select class="dd" id="sort" aria-label="정렬"><option value="new">최신순</option><option value="old">오래된순</option><option value="high">금액 높은순</option></select></div></div>
+<div class="table"></div>
+<div class="pager"></div>
+</div></main>
+</div>
+<script src="common.js"></script>
+<script type="module">
+import { db, q, html, $, start, fetchAll, won, sum, today, dayOf, dayLabel, timeLabel, monthNo, addMonth, at, param, monthParam, monthNav, bindMonthNav, icon, statusOf, getCategories, getMethods, transactionDialog, exportCsv, toast, message, invoke } from "./db.js";
+
+const PAGE = 20;
+let month = monthParam(), cat = param("category") ?? "", page = 1;
+let rows = [], categories = [], methods = [], reload;
+$("#q").value = param("q") ?? "";
+$("#status").value = param("status") ?? "";
+
+start(async ({ refresh }) => {
+  reload = refresh;
+  let summary;
+  [rows, categories, methods, summary] = await Promise.all([
+    fetchAll(() => db.from("transactions").select().gte("approved_at", at(month)).lt("approved_at", at(addMonth(month, 1))).order("approved_at", { ascending: false }).order("id")),
+    getCategories(), getMethods(),
+    q(db.from("monthly_summary").select().eq("month", month).maybeSingle()),
+  ]);
+  const s = summary ?? { spent: 0, tx_count: 0, approved_count: 0, canceled_count: 0, needs_review_count: 0 };
+  $(".hero").innerHTML = html`<div class="hero-head"><div class="hero-l"><div class="meta"><span>${dayLabel(today())}</span></div>
+    <h1>${monthNo(month)} 지출 <b>${s.tx_count}건</b><br>총 <b data-count="${s.spent}">${won(s.spent)}</b></h1></div>
+    <div class="sum"><div>승인 완료<b>${s.approved_count}건</b></div><div>취소<b>${s.canceled_count}건</b></div><div>분류 확인 필요<b>${s.needs_review_count}건</b></div></div></div>`;
+  $(".month").innerHTML = monthNav(month, "ib", "exp-chev-l", "exp-chev-r");
+  bindMonthNav((m) => { month = m; page = 1; refresh(); });
+  const picked = $("#method").value;
+  $("#method").innerHTML = html`<option value="">결제수단 전체</option><option value="none">현금 · 기타</option>${methods.map((m) => html`<option value="${m.id}">${m.institution_name} ${m.last4}</option>`)}`;
+  $("#method").value = picked;
+  draw();
+});
+
+function draw() {
+  const word = $("#q").value.trim().toLowerCase(), method = $("#method").value, status = $("#status").value, sort = $("#sort").value;
+  const base = rows.filter((t) => t.merchant.toLowerCase().includes(word)
+    && (!method || (t.payment_method_id ?? "none") === method) && (!status || statusOf(t)[1] === status));
+  const count = (id) => base.filter((t) => (t.category_id ?? "none") === id).length;
+  const tabs = [["", "전체", base.length], ...categories.map((c) => [c.id, c.name, count(c.id)])];
+  if (count("none") || cat === "none") tabs.push(["none", "미분류", count("none")]);
+  $(".tabs").innerHTML = html`${tabs.map(([id, name, n]) => html`<button class="tab ${id === cat && "on"}" aria-pressed="${String(id === cat)}" data-cat="${id}">${name}<span>${n}</span></button>`)}`;
+  document.querySelectorAll("[data-cat]").forEach((b) => (b.onclick = () => { cat = b.dataset.cat; page = 1; draw(); }));
+
+  const list = base.filter((t) => !cat || (t.category_id ?? "none") === cat);
+  if (sort === "old") list.reverse();
+  if (sort === "high") list.sort((a, b) => b.amount - a.amount);
+  const pages = Math.max(1, Math.ceil(list.length / PAGE));
+  page = Math.min(page, pages);
+  const from = (page - 1) * PAGE, shown = list.slice(from, from + PAGE);
+
+  const group = (day) => {
+    const all = list.filter((t) => dayOf(t.approved_at) === day), ok = all.filter((t) => t.status === "approved"), canceled = all.length - ok.length;
+    return html`<div class="grp"><span class="gd">${dayLabel(day)}</span><span class="gs">${ok.length}건 · ${won(sum(ok, "amount"))}${canceled > 0 && ` (취소 ${canceled}건 제외)`}</span></div>`;
+  };
+  let last;
+  $(".table").innerHTML = html`<div class="th"><span class="n">사용처</span><span class="cat">카테고리</span><span class="pay">결제수단</span><span class="amt">금액</span><span class="gap"></span><span class="st">상태</span><span class="dt">일시</span><i></i></div>
+    ${shown.map((t) => {
+      const day = dayOf(t.approved_at), head = sort !== "high" && day !== last && group(day), c = categories.find((x) => x.id === t.category_id), [label, key] = statusOf(t);
+      last = day;
+      return html`${head}<div class="row"><div class="name"><span class="ico"><img src="${icon(c)}" alt=""></span><span class="ell">${t.merchant}</span></div><span class="c-cat">${c?.name ?? "미분류"}</span><span class="c-pay">${methods.find((m) => m.id === t.payment_method_id)?.institution_name ?? "현금 · 기타"}</span><span class="c-amt ${key === "cancel" && "cancel"}">${won(t.amount)}</span><span class="gap"></span><span class="c-st"><img src="assets/exp-dot-${key}.svg" alt="">${label}</span><span class="c-dt">${timeLabel(t.approved_at)}</span><button class="more" data-edit="${t.id}" aria-label="${t.merchant} 수정"><img src="assets/exp-more.svg" alt=""></button></div>`;
+    })}
+    ${!shown.length && html`<div class="empty">${rows.length ? "조건에 맞는 지출이 없어요" : html`아직 기록한 지출이 없어요<br><button id="add-first">첫 지출 추가하기</button>`}</div>`}`;
+  document.querySelectorAll("[data-edit]").forEach((b) => (b.onclick = () => edit(rows.find((t) => t.id === b.dataset.edit))));
+  if ($("#add-first")) $("#add-first").onclick = () => edit();
+
+  const nums = [...new Set([1, page - 1, page, page + 1, pages])].filter((n) => n >= 1 && n <= pages);
+  $(".pager").innerHTML = html`<span>${list.length ? `${from + 1}–${from + shown.length} / ${list.length}건` : "0건"}</span><div class="pg">
+    <button data-page="${page - 1}" ${page === 1 && "disabled"} aria-label="이전 페이지"><img src="assets/exp-page-prev.svg" alt=""></button>
+    ${nums.map((n, i) => html`${i > 0 && n - nums[i - 1] > 1 && html`<span>…</span>`}<button class="${n === page && "on"}" data-page="${n}">${n}</button>`)}
+    <button data-page="${page + 1}" ${page === pages && "disabled"} aria-label="다음 페이지"><img src="assets/exp-page-next.svg" alt=""></button></div>`;
+  document.querySelectorAll("[data-page]").forEach((b) => (b.onclick = () => { page = +b.dataset.page; draw(); }));
+}
+
+const edit = (tx) => transactionDialog({ tx, categories, methods, onDone: reload });
+$("#add").onclick = () => edit();
+$("#classify").onclick = async ({ currentTarget: b }) => {
+  b.disabled = true;
+  try {
+    const { updated, total } = await invoke("classify", {});
+    toast(!total ? "분류할 지출이 없어요" : updated ? `미분류 ${total}건 중 ${updated}건을 분류했어요` : "업종을 찾지 못했어요. 직접 분류해 주세요");
+    if (updated) await reload();
+  } catch (e) { toast(message(e)); }
+  b.disabled = false;
+};
+$("#export").onclick = async () => {
+  try { await exportCsv(month, addMonth(month, 1), `keepit-${month.slice(0, 7)}.csv`); } catch (e) { toast(message(e)); }
+};
+["q", "method", "status", "sort"].forEach((id) => $("#" + id).addEventListener("input", () => { page = 1; draw(); }));
+</script>
+</body></html>

@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><title>Keep(it) · 리포트</title><link rel="stylesheet" href="common.css"><style>
+.hero{padding:63px 56px 0}
+.hero-in{display:flex;align-items:flex-end;justify-content:space-between}
+.hero-meta{display:flex;gap:10px;align-items:center;font-size:14px;line-height:1.4;letter-spacing:-.14px;color:rgba(255,255,255,.85)}
+.hero-meta .sep{opacity:.5}
+.hero-meta .sync{display:flex;gap:6px;align-items:center}
+.hero-meta .sync img{width:14px;height:14px}
+.hero-left{display:flex;flex-direction:column;gap:14px}
+.hero h1{font-weight:300;font-size:60px;line-height:1.18;letter-spacing:-1.8px;color:#fff;white-space:nowrap}
+.hero h1 b{font-weight:500}
+.chips{display:flex;gap:10px}
+.chip-sum{background:rgba(255,255,255,.7);border-radius:16px;padding:12px 18px;display:flex;flex-direction:column;gap:2px;white-space:nowrap}
+.chip-sum span{font-size:13px;color:var(--ink-2)}
+.chip-sum strong{font-size:18px;font-weight:500;color:var(--ink)}
+.card{background:#fff;border-radius:20px}
+.pill{display:inline-flex;align-items:center;border-radius:6px;padding:3px 8px;font-size:12px;font-weight:600;white-space:nowrap}
+.pill.g{background:#e6f5ee;color:#1f9d63}
+.pill.r{background:#fdecec;color:#e5484d}
+
+.pill img{width:12px;height:12px;margin-right:3px}
+.body{padding:113px 56px 80px;display:flex;flex-direction:column;gap:16px}
+.tool{display:flex;align-items:center;justify-content:space-between;padding-bottom:8px}
+.tl2{display:flex;gap:12px;align-items:center}
+.seg{background:#fff;border-radius:12px;padding:4px;display:flex;gap:4px}
+.seg button{padding:8px 16px;border-radius:9px;font-size:14px;color:var(--ink-2)}
+.seg button.on{background:var(--ink);color:#fff;font-weight:600}
+.mon{display:flex;gap:6px;align-items:center}
+.ib2{width:40px;height:40px;border-radius:12px;background:#fff;display:flex;align-items:center;justify-content:center}
+.ib2 img{width:20px;height:20px}
+.ib2.dis{opacity:.4}
+.mon span{padding:0 8px;font-size:16px;font-weight:600;line-height:1.4;letter-spacing:-.16px}
+.save{display:flex;gap:8px;align-items:center;background:#fff;border-radius:12px;padding:12px 20px;font-size:15px;font-weight:600;color:var(--brand)}
+.save img{width:16px;height:16px}
+.rowc{display:flex;gap:16px;align-items:stretch}
+.c{flex:1;min-width:0;padding:24px;display:flex;flex-direction:column}
+.c.w{flex:none;width:440px}
+.ch{display:flex;justify-content:space-between;align-items:flex-start}
+.ch h2{font-size:18px;font-weight:500}
+.ch p{font-size:13px;color:var(--ink-3);margin-top:2px}
+.cr{display:flex;gap:12px;align-items:center;padding:16px 0;border-top:1px solid var(--line);font-size:15px;font-weight:500}
+.cr .nm{flex:1}
+.dot{width:10px;height:10px}
+.ib{width:36px;height:36px;border-radius:18px;display:flex;align-items:center;justify-content:center;flex:none}
+.ib img{width:17px;height:17px}
+.sch{gap:16px}
+.tot{background:var(--surface-2);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:12px}
+.tot .l{display:flex;gap:12px;align-items:center;font-size:14px}
+.tot .l .k{width:36px;font-weight:500}
+.tot .l .m{flex:1;height:12px;background:#fff;border-radius:6px;overflow:hidden}
+.tot .l .m i{display:block;height:100%;border-radius:6px}
+.tot .l .v{width:92px;text-align:right;font-weight:600}
+.tot .pill{align-self:flex-start}
+.sr{display:flex;gap:12px;align-items:center;padding-top:4px}
+.sr .nm{flex:1;font-size:15px;font-weight:500}
+.sr .d{font-size:13px;color:var(--ink-2);white-space:nowrap}
+.sr .pill img{display:none}
+.tr{display:flex;gap:14px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}
+.rk{width:16px;font-size:16px;font-weight:600;color:var(--ink-3)}
+.rk.first{color:#729cd7}
+.tb{flex:1;min-width:0;display:flex;flex-direction:column;gap:8px}
+.tl{display:flex;justify-content:space-between;font-size:15px;font-weight:500;white-space:nowrap}
+.tn{display:flex;gap:8px;align-items:center}
+.tn span{font-size:13px;font-weight:400;color:var(--ink-3)}
+.bar{height:8px;border-radius:4px;background:var(--surface-2);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:4px}
+.in{display:flex;gap:12px;align-items:flex-start;padding:16px 0;border-top:1px solid var(--line)}
+.it{flex:1;display:flex;flex-direction:column;gap:4px}
+.it b{font-size:15px;font-weight:500}
+.it span{font-size:13px;color:var(--ink-2)}
+.ch{padding-bottom:12px}
+.pill.n{background:var(--surface-2);color:var(--ink-2)}
+.tn b{overflow:hidden;text-overflow:ellipsis;max-width:340px}
+</style></head>
+<body class="loading"><div class="page"><div class="hero-bg"></div><header id="gnb"></header>
+<section class="hero"></section>
+<main class="body">
+<div class="tool"><div class="tl2"><div class="seg"><button data-mode="week">주간</button><button data-mode="month">월간</button></div><div class="mon"></div></div>
+<button class="save" id="print"><img src="assets/rep-save.svg" alt="">PDF로 저장</button></div>
+<div class="rowc"><section class="card c" id="compare"></section><section class="card c sch" id="school"></section></div>
+<div class="rowc"><section class="card c" id="top"></section><section class="card c w" id="insight"></section></div>
+</main>
+</div>
+<script src="common.js"></script>
+<script type="module">
+import { db, q, html, $, start, fetchAll, won, sum, today, dayOf, dayLabel, timeLabel, thisMonth, addMonth, addDays, monthNo, monthLabel, at, dot, color, icon, getCategories } from "./db.js";
+
+const monday = (day) => addDays(day, -((new Date(day).getUTCDay() + 6) % 7));
+const days = (a, b) => (Date.parse(b) - Date.parse(a)) / 864e5;
+const short = (day) => `${+day.slice(5, 7)}.${+day.slice(8)}`;
+let mode = "month", from = thisMonth();
+
+start(async ({ profile, refresh }) => {
+  const monthly = mode === "month", move = (n) => (monthly ? addMonth(from, n) : addDays(from, 7 * n));
+  const end = move(1), prev = move(-1), current = end > today();
+  const elapsed = current ? days(from, today()) + 1 : days(from, end);
+  // 진행 중인 기간은 지난 기간의 같은 일수까지만 비교
+  const prevEnd = current && addDays(prev, elapsed) < from ? addDays(prev, elapsed) : from;
+  const [all, categories, summary, school] = await Promise.all([
+    fetchAll(() => db.from("transactions").select("id,merchant,amount,category_id,approved_at").eq("status", "approved").gte("approved_at", at(prev)).lt("approved_at", at(end)).order("approved_at").order("id")),
+    getCategories(),
+    monthly ? q(db.from("monthly_summary").select().eq("month", from).maybeSingle()) : null,
+    monthly && profile.school ? q(db.rpc("school_average", { p_month: from })) : [],
+  ]);
+  const now = all.filter((t) => dayOf(t.approved_at) >= from), before = all.filter((t) => dayOf(t.approved_at) < prevEnd);
+  const total = sum(now, "amount"), pct = (a, b) => (b ? Math.round((100 * (a - b)) / b) : null);
+  const change = pct(total, sum(before, "amount")), label = monthly ? monthNo(from) : "주간", prevName = monthly ? "지난달" : "지난주";
+  const pill = (p) => p == null ? html`<span class="pill n">비교 없음</span>` : p === 0 ? html`<span class="pill n">비슷</span>` : html`<span class="pill ${p > 0 ? "r" : "g"}"><img src="assets/rep-arrow-${p > 0 ? "up" : "down"}.svg" alt="">${Math.abs(p)}% ${p > 0 ? "더" : "덜"}</span>`;
+
+  const head = summary?.budget ? (summary.remaining < 0 ? html`<b>예산을 ${won(-summary.remaining)}</b> 넘었어요` : html`<b>예산의 ${summary.used_pct}%</b>를 썼어요`)
+    : html`<b>${now.length}건</b>을 기록했어요`;
+  $(".hero").innerHTML = html`<div class="hero-in"><div class="hero-left"><div class="hero-meta"><span>${dayLabel(today())}</span></div><h1>${label} 리포트<br>${head}</h1></div>
+    <div class="chips"><div class="chip-sum"><span>총 지출</span><strong data-count="${total}">${won(total)}</strong></div>
+    <div class="chip-sum"><span>하루 평균</span><strong>${won(Math.round(total / elapsed))}</strong></div>
+    <div class="chip-sum"><span>${prevName}${current && " 같은 기간"} 대비</span><strong>${change == null ? "–" : `${change > 0 ? "+" : ""}${change}%`}</strong></div></div></div>`;
+
+  document.querySelectorAll("[data-mode]").forEach((b) => {
+    b.classList.toggle("on", b.dataset.mode === mode);
+    b.onclick = () => { mode = b.dataset.mode; from = mode === "month" ? thisMonth() : monday(today()); refresh(); };
+  });
+  $(".mon").innerHTML = html`<button class="ib2" data-n="-1" aria-label="이전"><img src="assets/rep-chev-left.svg" alt=""></button><span>${monthly ? monthLabel(from) : `${short(from)} ~ ${short(addDays(end, -1))}`}</span><button class="ib2" data-n="1" aria-label="다음" ${current && "disabled"}><img src="assets/rep-chev-right.svg" alt=""></button>`;
+  document.querySelectorAll("[data-n]").forEach((b) => (b.onclick = () => { from = move(+b.dataset.n); refresh(); }));
+
+  const spent = (rows, id) => sum(rows.filter((t) => t.category_id === id), "amount");
+  const cats = [...categories, { id: null, name: "미분류" }].map((c) => ({ c, now: spent(now, c.id), before: spent(before, c.id) })).filter((r) => r.now || r.before).sort((a, b) => b.now - a.now);
+  $("#compare").innerHTML = html`<div class="ch"><div><h2>${prevName}와 비교</h2><p>${short(prev)} ~ ${short(addDays(prevEnd, -1))} 지출과 비교</p></div></div>
+    ${cats.map((r) => html`<div class="cr">${dot(r.c)}<span class="nm">${r.c.name}</span><span class="am">${won(r.now)}</span>${pill(pct(r.now, r.before))}</div>`)}
+    ${!cats.length && html`<div class="empty">이 기간에 기록한 지출이 없어요</div>`}`;
+
+  const avg = school.find((r) => r.category_name == null), gap = avg && avg.avg_spent - total, top = avg && Math.max(total, avg.avg_spent, 1);
+  const diff = (d, cls) => html`<span class="pill ${d >= 0 ? "g" : "r"}">${cls}${won(Math.abs(d))} ${d >= 0 ? "덜" : "더"}</span>`;
+  $("#school").innerHTML = html`<div class="ch"><div><h2>같은 학교 평균과 비교</h2><p>${avg ? `${profile.school} 키핏 사용자 ${avg.user_count.toLocaleString()}명 평균` : "같은 학교 사용자의 평균 지출"}</p></div><span class="ib" style="background:#e4eef9"><img src="assets/rep-school.svg" alt=""></span></div>
+    ${!monthly ? html`<div class="empty">월간 리포트에서 볼 수 있어요</div>`
+      : !profile.school ? html`<div class="empty">학교를 등록하면 평균과 비교해 드려요<br><a href="mypage.html">학교 등록하기</a></div>`
+      : !avg ? html`<div class="empty">비교할 수 있는 사용자가 아직 부족해요<br>같은 학교 사용자가 5명 이상이면 보여드려요</div>`
+      : html`<div class="tot"><div class="l"><span class="k">나</span><div class="m"><i style="width:${(100 * total) / top}%;background:#6f9ad6"></i></div><span class="v">${won(total)}</span></div>
+        <div class="l"><span class="k">평균</span><div class="m"><i style="width:${(100 * avg.avg_spent) / top}%;background:var(--ink-3)"></i></div><span class="v">${won(avg.avg_spent)}</span></div>${diff(gap, "평균보다 ")}</div>
+        ${cats.map((r) => [r, school.find((x) => x.category_name === r.c.name)]).filter(([, x]) => x).slice(0, 3).map(([r, x]) => html`<div class="sr">${dot(r.c)}<span class="nm">${r.c.name}</span><span class="d">나 ${won(r.now)} · 평균 ${won(x.avg_spent)}</span>${diff(x.avg_spent - r.now, "")}</div>`)}`}`;
+
+  const shops = new Map();
+  for (const t of now) { const s = shops.get(t.merchant) ?? { n: 0, amount: 0 }; s.n++; s.amount += t.amount; s.c = categories.find((c) => c.id === t.category_id); shops.set(t.merchant, s); }
+  const rank = [...shops].sort((a, b) => b[1].amount - a[1].amount).slice(0, 5);
+  $("#top").innerHTML = html`<div class="ch"><div><h2>가장 많이 쓴 곳 TOP 5</h2><p>총 지출 ${won(total)} · 취소 제외</p></div></div>
+    ${rank.map(([name, s], i) => html`<div class="tr"><span class="rk ${i === 0 && "first"}">${i + 1}</span><div class="tb"><div class="tl"><div class="tn"><b>${name}</b><span>${s.c?.name ?? "미분류"} · ${s.n}건</span></div><b>${won(s.amount)}</b></div><div class="bar"><i style="width:${(100 * s.amount) / rank[0][1].amount}%;background:${color(s.c)}"></i></div></div></div>`)}
+    ${!rank.length && html`<div class="empty">아직 기록이 없어요</div>`}`;
+
+  // 인사이트: 실제 기록에서 계산되는 것만 보여 준다
+  const tips = [], moved = cats.filter((r) => r.before && r.now !== r.before).sort((a, b) => a.now - a.before - (b.now - b.before));
+  const least = moved[0], most = moved.at(-1);
+  if (least && least.now < least.before) tips.push(["#e6f5ee", icon(least.c), `${least.c.name} 지출이 가장 많이 줄었어요`, `${prevName}보다 ${won(least.before - least.now)} 덜 썼어요`]);
+  if (most && most.now > most.before) tips.push(["#fdecec", icon(most.c), `${most.c.name} 지출이 가장 많이 늘었어요`, `${prevName}보다 ${won(most.now - most.before)} 더 썼어요`]);
+  let weekend = 0;
+  for (let i = 0; i < elapsed; i++) weekend += [0, 6].includes(new Date(addDays(from, i)).getUTCDay());
+  if (now.length >= 5 && weekend && weekend < elapsed) {
+    const we = Math.round(sum(now.filter((t) => [0, 6].includes(new Date(dayOf(t.approved_at)).getUTCDay())), "amount") / weekend);
+    const wd = Math.round((total - we * weekend) / (elapsed - weekend));
+    tips.push(["#e4eef9", "assets/rep-cal.svg", we > wd ? "주말에 더 많이 써요" : "평일에 더 많이 써요", `하루 평균 주말 ${won(we)} · 평일 ${won(wd)}`]);
+  }
+  const big = now.reduce((a, t) => (t.amount > (a?.amount ?? 0) ? t : a), null);
+  if (big) tips.push(["#fdf4e0", "assets/rep-bulb.svg", `가장 큰 지출은 ${big.merchant}`, `${timeLabel(big.approved_at)} · ${won(big.amount)}`]);
+  $("#insight").innerHTML = html`<div class="ch"><h2>인사이트</h2><span class="ib" style="background:#fdf4e0"><img src="assets/rep-bulb.svg" alt=""></span></div>
+    ${tips.slice(0, 4).map(([bg, src, t, d]) => html`<div class="in"><span class="ib" style="background:${bg}"><img src="${src}" alt=""></span><div class="it"><b>${t}</b><span>${d}</span></div></div>`)}
+    ${!tips.length && html`<div class="empty">지출을 기록하면 인사이트를 보여드려요</div>`}`;
+});
+$("#print").onclick = () => print();
+</script>
+</body></html>
