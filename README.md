@@ -79,7 +79,7 @@ flowchart LR
 
 ## 시작하기
 
-설치나 빌드 과정이 없습니다. Python 3만 있으면 바로 실행됩니다.
+패키지 설치나 빌드 과정이 없습니다. Node.js와 Python 3만 있으면 바로 실행됩니다.
 
 ```bash
 git clone https://github.com/cherrymixy/keepit-dashboard.git
